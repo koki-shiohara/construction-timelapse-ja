@@ -42,7 +42,7 @@ export const HIGHLIGHT_COLOR = [56, 226, 234]; // cyan glow
  * ./assistant), whose redirect URIs include ./oauth-callback.html.
  */
 export const PHOTOREAL_OAUTH = {
-  appId: "nz916xFcgmndYuSc",
+  appId: "KeAJfYSqHLGyVHEQ",
   portalUrl: PORTAL_URL
 };
 
