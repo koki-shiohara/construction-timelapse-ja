@@ -67,16 +67,16 @@ const OVERLAY_RENDERERS = {
 /** Caption shown under the pills so the effect is unmistakable on click. */
 const OVERLAY_NOTES = {
   budget:
-    "Every component shaded by budget status — earned value in green, over-budget risk in rust.",
+    "すべてのコンポーネントを予算の状況で色分けしています。出来高は緑、予算超過のリスクは赤褐色です。",
   billing:
-    "Highlighting installed work invoiced this billing cycle — $5.41M current draw.",
+    "今回の請求期間に請求した設置済みの工事を強調表示しています（今回の請求額 $5.41M）。",
   risk:
-    "Red and amber zones flag schedule slippage exposed to liquidated-damage penalties."
+    "赤と琥珀色の部分は、遅延損害金の対象となるスケジュールの遅れを示しています。"
 };
 
 /** Caption shown when no cost lens is applied — the initial real-status view. */
 const CLEARED_NOTE =
-  "Showing real construction status — pick a cost lens above to recolor the model.";
+  "実際の施工状況を表示しています。上のコストの観点を選ぶと、モデルの色分けが切り替わります。";
 
 /**
  * Context / basemap layers carry no CStatus, so they must never be recolored.

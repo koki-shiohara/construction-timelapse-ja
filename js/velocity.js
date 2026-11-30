@@ -28,15 +28,15 @@ export const VELOCITY = {
     unit: "dBA",
     rollup: "max", // panel headline = worst LAeq across the on-site boundary mics
     thresholds: [70, 80, 85], // Comfortable · Elevated · High · Excessive
-    categories: ["Comfortable", "Elevated", "High", "Excessive"],
+    categories: ["快適", "やや高い", "高い", "過大"],
     sensors: [
-      { id: "NOISE-N", label: "Boundary N", x: 958906.23, y: 6010563.72, offsite: false },
-      { id: "NOISE-E", label: "Boundary E", x: 959045.15, y: 6010445.49, offsite: false },
-      { id: "NOISE-S", label: "Boundary S", x: 958885.54, y: 6010297.7, offsite: false },
-      { id: "NOISE-W", label: "Boundary W", x: 958749.58, y: 6010415.93, offsite: false },
-      { id: "NOISE-NR1", label: "Neighbour NE", x: 959160.42, y: 6010678.99, offsite: true },
-      { id: "NOISE-NR2", label: "Residential SW", x: 958613.61, y: 6010191.3, offsite: true },
-      { id: "NOISE-NR3", label: "Façade E", x: 959234.31, y: 6010383.42, offsite: true }
+      { id: "NOISE-N", label: "敷地境界 北", x: 958906.23, y: 6010563.72, offsite: false },
+      { id: "NOISE-E", label: "敷地境界 東", x: 959045.15, y: 6010445.49, offsite: false },
+      { id: "NOISE-S", label: "敷地境界 南", x: 958885.54, y: 6010297.7, offsite: false },
+      { id: "NOISE-W", label: "敷地境界 西", x: 958749.58, y: 6010415.93, offsite: false },
+      { id: "NOISE-NR1", label: "近隣 北東", x: 959160.42, y: 6010678.99, offsite: true },
+      { id: "NOISE-NR2", label: "住宅地 南西", x: 958613.61, y: 6010191.3, offsite: true },
+      { id: "NOISE-NR3", label: "外壁 東", x: 959234.31, y: 6010383.42, offsite: true }
     ]
   },
 
@@ -49,10 +49,10 @@ export const VELOCITY = {
     unit: "µg/m³",
     primary: "DUST-01", // panel headline = on-site earthworks monitor
     thresholds: [50, 75, 100], // Good · Moderate · High · Very High
-    categories: ["Good", "Moderate", "High", "Very High"],
+    categories: ["良好", "普通", "高い", "非常に高い"],
     sensors: [
-      { id: "DUST-01", label: "Dust E boundary", x: 958989.81, y: 6010417.06, offsite: false },
-      { id: "DUST-02", label: "Dust W boundary", x: 958782.2, y: 6010441.57, offsite: false }
+      { id: "DUST-01", label: "粉じん 東境界", x: 958989.81, y: 6010417.06, offsite: false },
+      { id: "DUST-02", label: "粉じん 西境界", x: 958782.2, y: 6010441.57, offsite: false }
     ]
   },
 
@@ -63,7 +63,7 @@ export const VELOCITY = {
     categoryField: "GasCategory",
     levelField: "GasLevel",
     primary: "GAS-01",
-    categories: ["Normal", "Watch", "Caution", "Hazard"],
+    categories: ["正常", "注意", "警戒", "危険"],
     // per-parameter field name, unit, and [watch, caution, hazard] thresholds
     params: [
       { key: "co", field: "CO_ppm", unit: "ppm", thresholds: [9, 25, 35] },
@@ -74,7 +74,7 @@ export const VELOCITY = {
       { key: "ch4", field: "CH4_ppm", unit: "ppm", thresholds: [5, 25, 50] }
     ],
     sensors: [
-      { id: "GAS-01", label: "Multi-gas cabinet", x: 958969.66, y: 6010422.49, offsite: false }
+      { id: "GAS-01", label: "マルチガス検知器", x: 958969.66, y: 6010422.49, offsite: false }
     ]
   },
 
@@ -90,9 +90,9 @@ export const VELOCITY = {
     elevation: 582.35, // absolute metres — feature carries a true Z at the crane top
     primary: "WIND-01",
     thresholds: [6, 12, 20], // Calm · Breeze · Windy · High (tower-crane stand-down)
-    categories: ["Calm", "Breeze", "Windy", "High"],
+    categories: ["静穏", "微風", "強風", "暴風"],
     sensors: [
-      { id: "WIND-01", label: "Wind (tower crane)", x: 958778.6, y: 6010479.36, z: 582.35, offsite: false }
+      { id: "WIND-01", label: "風速（タワークレーン）", x: 958778.6, y: 6010479.36, z: 582.35, offsite: false }
     ]
   }
 };

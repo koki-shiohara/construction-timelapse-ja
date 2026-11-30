@@ -25,7 +25,7 @@ function injectStyles() {
     #sc-fab { position: fixed; right: 18px; bottom: 132px; z-index: 45;
       display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
       border-radius: 999px; cursor: pointer; color: #eaf6f7; letter-spacing: .01em;
-      font: 600 13px/1 "Inter", "Segoe UI", system-ui, sans-serif;
+      font: 600 13px/1 "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
       border: 1px solid rgba(72,223,229,.42); background: rgba(14,18,32,.66);
       -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
       box-shadow: 0 10px 30px -12px rgba(0,0,0,.7), 0 0 18px -6px rgba(72,223,229,.6);
@@ -47,11 +47,11 @@ function createFab() {
   const btn = document.createElement("button");
   btn.id = "sc-fab";
   btn.type = "button";
-  btn.title = "Ask the AI Site Analyst";
-  btn.setAttribute("aria-label", "Ask the AI Site Analyst");
+  btn.title = "AI 現場アナリストに質問";
+  btn.setAttribute("aria-label", "AI 現場アナリストに質問");
   btn.innerHTML =
     '<span class="sc-fab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg></span>' +
-    '<span class="sc-fab-label">AI Site Analyst</span>';
+    '<span class="sc-fab-label">AI 現場アナリスト</span>';
   btn.addEventListener("click", () => openAssistant());
   document.body.appendChild(btn);
 }

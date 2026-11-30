@@ -51,7 +51,7 @@ export function createSpin(view) {
 
     btn.classList.add("is-playing");
     icon.textContent = "\u275A\u275A"; // ❚❚
-    label.textContent = "Stop";
+    label.textContent = "停止";
 
     rafId = requestAnimationFrame(frame);
   }
@@ -63,7 +63,7 @@ export function createSpin(view) {
 
     btn.classList.remove("is-playing");
     icon.textContent = "\u27F3"; // ⟳
-    label.textContent = "Spin";
+    label.textContent = "回転";
   }
 
   btn.addEventListener("click", () => (spinning ? stop() : start()));

@@ -54,9 +54,9 @@ const VERTICAL = {
   id: "vertical",
   kind: "Vertical",
   name: "Meridian Tower",
-  place: "Downtown Core District",
-  noun: "building",
-  componentTag: "Building Component",
+  place: "ダウンタウン コア地区",
+  noun: "建物",
+  componentTag: "建物コンポーネント",
 
   /** Portal item ids: the time-enabled plan and the status-rendered progress scene. */
   webSceneId: "dca938994e01425fa146c9587b3def04",
@@ -71,13 +71,13 @@ const VERTICAL = {
    * lags and the roof trails to the top.
    */
   layers: [
-    { id: "Slabs", label: "Slabs", startAt: 0.0, color: "#5eead4", timing: { lead: 0.0, end: 0.9 } },
-    { id: "Columns", label: "Columns", startAt: 0.1, color: "#38bdf8", timing: { lead: 0.03, end: 0.9 } },
-    { id: "Structural Framing", label: "Structural Framing", startAt: 0.2, color: "#818cf8", timing: { lead: 0.05, end: 0.92 } },
-    { id: "Walls", label: "Walls", startAt: 0.45, color: "#a78bfa", timing: { lead: 0.15, end: 0.95 } },
-    { id: "Plates", label: "Plates", startAt: 0.6, color: "#f472b6", timing: { lead: 0.18, end: 0.95 } },
-    { id: "Roofs", label: "Roofs", startAt: 0.75, color: "#fb923c", timing: { lead: 0.7, end: 1.0 } },
-    { id: "Curtain Wall Panels", label: "Curtain Wall Panels", startAt: 0.85, color: "#facc15", timing: { lead: 0.3, end: 1.0 } }
+    { id: "Slabs", label: "スラブ", startAt: 0.0, color: "#5eead4", timing: { lead: 0.0, end: 0.9 } },
+    { id: "Columns", label: "柱", startAt: 0.1, color: "#38bdf8", timing: { lead: 0.03, end: 0.9 } },
+    { id: "Structural Framing", label: "構造フレーム", startAt: 0.2, color: "#818cf8", timing: { lead: 0.05, end: 0.92 } },
+    { id: "Walls", label: "壁", startAt: 0.45, color: "#a78bfa", timing: { lead: 0.15, end: 0.95 } },
+    { id: "Plates", label: "プレート", startAt: 0.6, color: "#f472b6", timing: { lead: 0.18, end: 0.95 } },
+    { id: "Roofs", label: "屋根", startAt: 0.75, color: "#fb923c", timing: { lead: 0.7, end: 1.0 } },
+    { id: "Curtain Wall Panels", label: "カーテンウォール パネル", startAt: 0.85, color: "#facc15", timing: { lead: 0.3, end: 1.0 } }
   ],
 
   /**
@@ -86,11 +86,11 @@ const VERTICAL = {
    * readable "Current Phase".
    */
   phases: [
-    { name: "Site & Foundations", until: 0.15 },
-    { name: "Superstructure", until: 0.45 },
-    { name: "Envelope & Enclosure", until: 0.72 },
-    { name: "Roofing & Cladding", until: 0.9 },
-    { name: "Finishing & Handover", until: 1.01 }
+    { name: "敷地造成・基礎工事", until: 0.15 },
+    { name: "躯体工事", until: 0.45 },
+    { name: "外皮・外装工事", until: 0.72 },
+    { name: "屋根・外装仕上げ", until: 0.9 },
+    { name: "仕上げ・引き渡し", until: 1.01 }
   ],
 
   /**
@@ -116,13 +116,13 @@ const VERTICAL = {
     levelField: "BldgLevel",
     gap: 15,
     zones: [
-      { label: "Base", min: 0, max: 13 },
-      { label: "Mid-rise", min: 14, max: 28 },
-      { label: "Top", min: 29, max: 45 }
+      { label: "低層部", min: 0, max: 13 },
+      { label: "中層部", min: 14, max: 28 },
+      { label: "高層部", min: 29, max: 45 }
     ],
     // Map units the flattened build pad extends past the model's footprint.
     padMargin: 6,
-    title: "Exploded view: lift the floors apart"
+    title: "分解表示: フロアを離して表示"
   },
 
   /**
@@ -136,7 +136,7 @@ const VERTICAL = {
   features: { audit: true, sensors: true, aiAnalyst: true, presentation: true, explode: true },
 
   /** Example typed into the "Ask the timeline" assistant. */
-  assistantExample: "Nov 1 2025"
+  assistantExample: "2025年11月1日"
 };
 
 // -----------------------------------------------------------------------------
@@ -168,10 +168,10 @@ export const PROGRESS_STATUS = {
     Scheduled_11_to_30_Days: 20
   },
   buckets: [
-    { value: "Installed", label: "Installed", color: "#4ade80" },
-    { value: "Scheduled_10_Days", label: "Due within 10 days", color: "#3b82f6" },
-    { value: "Scheduled_11_to_30_Days", label: "Due in 11–30 days", color: "#c1440e" },
-    { value: "Scheduled_31_Plus_Days", label: "Scheduled 31+ days", color: "#64748b" }
+    { value: "Installed", label: "設置済み", color: "#4ade80" },
+    { value: "Scheduled_10_Days", label: "10 日以内に予定", color: "#3b82f6" },
+    { value: "Scheduled_11_to_30_Days", label: "11～30 日後に予定", color: "#c1440e" },
+    { value: "Scheduled_31_Plus_Days", label: "31 日以上先に予定", color: "#64748b" }
   ]
 };
 
@@ -205,7 +205,7 @@ VERTICAL.financials = {
   delayedComponentsCost: 850_000, // installed value of the overdue components
   pendingChangeOrders: 425_000, // change orders awaiting owner approval
   draw: {
-    period: "April 2026",
+    period: "2026年4月",
     workCompleted: 4_500_000,
     materialsStored: 1_200_000,
     retainagePct: 5
@@ -226,12 +226,12 @@ export const ENVIRONMENTAL_RISK = {
   gasStandDowns: 2,
   total: 100_500,
   events: [
-    { category: "wind", sensor: "Crane-apex wind sensor (WIND-01)", label: "Tower Crane T2 \u00b7 high-wind stand-down", meta: "3 days \u00b7 gusts >45 mph", amount: 30_000 },
-    { category: "heat", sensor: "Site weather station", label: "High-heat advisory \u00b7 crew work stoppage", meta: "2 days \u00b7 heat index >105\u00b0F", amount: 22_000 },
-    { category: "wind", sensor: "Crane-apex wind sensor (WIND-01)", label: "Idle equipment \u00b7 weather hold", meta: "Cranes + hoists", amount: 18_000 },
-    { category: "gas", sensor: "Multi-gas cabinet (GAS-01)", label: "Ground-crew evacuation \u00b7 CO alert", meta: "Level 07 \u00b7 42 ppm", amount: 12_500 },
-    { category: "gas", sensor: "Multi-gas cabinet (GAS-01)", label: "Ventilation & re-entry testing \u00b7 CO\u2082", meta: "Basement \u00b7 5,000 ppm", amount: 8_000 },
-    { category: "gas", sensor: "Site-wide air-quality sensors", label: "Air-quality monitoring & remediation", meta: "Site-wide sensors", amount: 10_000 },
+    { category: "wind", sensor: "クレーン頂部の風速センサー (WIND-01)", label: "タワークレーン T2 \u00b7 強風による作業中止", meta: "3 日間 \u00b7 突風 45 mph 超", amount: 30_000 },
+    { category: "heat", sensor: "現場の気象観測装置", label: "高温注意情報 \u00b7 作業員の作業中止", meta: "2 日間 \u00b7 暑さ指数 105\u00b0F 超", amount: 22_000 },
+    { category: "wind", sensor: "クレーン頂部の風速センサー (WIND-01)", label: "機械の待機 \u00b7 天候による中断", meta: "クレーン・ホイスト", amount: 18_000 },
+    { category: "gas", sensor: "マルチガス検知器 (GAS-01)", label: "地上作業員の退避 \u00b7 CO 警報", meta: "7 階 \u00b7 42 ppm", amount: 12_500 },
+    { category: "gas", sensor: "マルチガス検知器 (GAS-01)", label: "換気・再入場前の測定 \u00b7 CO\u2082", meta: "地下 \u00b7 5,000 ppm", amount: 8_000 },
+    { category: "gas", sensor: "現場全体の大気質センサー", label: "大気質モニタリング・改善対策", meta: "現場全体のセンサー", amount: 10_000 },
   ],
 };
 
@@ -295,7 +295,7 @@ export const IDS_CLASSIFICATION_FIELDS = ["AssemblyCode", "OmniClass"];
 VERTICAL.report = {
   applicationNo: "07",
   owner: "Meridian Development Partners",
-  contractNote: "Lump-sum GMP"
+  contractNote: "総額請負（GMP）"
 };
 
 // -----------------------------------------------------------------------------
@@ -313,9 +313,9 @@ const LINEAR = {
   id: "linear",
   kind: "Linear",
   name: "Marina Bay East Elevated Roadway",
-  place: "Marina Bay East, Singapore",
-  noun: "viaduct",
-  componentTag: "Roadway Component",
+  place: "シンガポール、マリーナベイ・イースト",
+  noun: "高架橋",
+  componentTag: "道路コンポーネント",
   /** Schedule dates are Singapore midnights; show them as such everywhere. */
   timeZone: "Asia/Singapore",
 
@@ -329,16 +329,16 @@ const LINEAR = {
    * its own Sched_StartDate statistics (see dashboard.js), so there's no timing.
    */
   layers: [
-    { id: "Structural Foundation", label: "Piles & Pile Caps", color: "#5eead4" },
-    { id: "Columns", label: "Pier Stems", color: "#38bdf8" },
-    { id: "Beams", label: "Crossheads & Girders", color: "#818cf8" },
-    { id: "Bearings", label: "Bearings", color: "#c084fc" },
-    { id: "Slabs", label: "Deck & Approach Slabs", color: "#f472b6" },
-    { id: "Railings", label: "Safety Barriers", color: "#fb923c" },
-    { id: "Courses", label: "Asphalt Surfacing", color: "#94a3b8" },
-    { id: "Generic Model", label: "Road Markings", color: "#f1f5f9" },
-    { id: "Structural Framing", label: "Lighting Masts", color: "#a3e635" },
-    { id: "Lighting Fixtures", label: "Lighting Fixtures", color: "#fde047" }
+    { id: "Structural Foundation", label: "杭・フーチング", color: "#5eead4" },
+    { id: "Columns", label: "橋脚柱", color: "#38bdf8" },
+    { id: "Beams", label: "横梁・桁", color: "#818cf8" },
+    { id: "Bearings", label: "支承", color: "#c084fc" },
+    { id: "Slabs", label: "床版・踏掛版", color: "#f472b6" },
+    { id: "Railings", label: "防護柵", color: "#fb923c" },
+    { id: "Courses", label: "アスファルト舗装", color: "#94a3b8" },
+    { id: "Generic Model", label: "路面標示", color: "#f1f5f9" },
+    { id: "Structural Framing", label: "照明柱", color: "#a3e635" },
+    { id: "Lighting Fixtures", label: "照明器具", color: "#fde047" }
   ],
 
   /**
@@ -349,10 +349,10 @@ const LINEAR = {
    * click tooltips use the same names.
    */
   phases: [
-    { name: "Piling & Foundations", until: 0.37, code: "02" },
-    { name: "Piers, Crossheads & Bearings", until: 0.53, code: "03" },
-    { name: "Girder Erection & Deck", until: 0.63, code: "04" },
-    { name: "Road Finishes & Lighting", until: 1.01, code: "05" }
+    { name: "杭・基礎工事", until: 0.37, code: "02" },
+    { name: "橋脚・横梁・支承工事", until: 0.53, code: "03" },
+    { name: "桁架設・床版工事", until: 0.63, code: "04" },
+    { name: "路面仕上げ・照明工事", until: 1.01, code: "05" }
   ],
 
   /** Authored TimeSlider extent: 12 Feb 2027 → 16 Nov 2027 (Singapore time). */
@@ -370,18 +370,18 @@ const LINEAR = {
     field: "Sched_Category",
     gap: 9,
     zones: [
-      { label: "Foundations", values: ["Bored piles", "Pile caps", "Approach embankment"] },
-      { label: "Piers", values: ["Pier stems", "Pier crossheads"] },
-      { label: "Bearings", values: ["Bearings"] },
-      { label: "Girders", values: ["Girder erection"] },
-      { label: "Deck", values: ["Deck slab", "Approach slab"] },
+      { label: "基礎", values: ["Bored piles", "Pile caps", "Approach embankment"] },
+      { label: "橋脚", values: ["Pier stems", "Pier crossheads"] },
+      { label: "支承", values: ["Bearings"] },
+      { label: "桁", values: ["Girder erection"] },
+      { label: "床版", values: ["Deck slab", "Approach slab"] },
       {
-        label: "Finishes",
+        label: "仕上げ",
         values: ["Asphalt surfacing", "Road markings", "Safety barriers", "Lighting supports", "Lighting fixtures"]
       }
     ],
     padMargin: 6,
-    title: "Exploded view: lift the viaduct's systems apart"
+    title: "分解表示: 高架橋の部位を離して表示"
   },
 
   /**
@@ -404,7 +404,7 @@ const LINEAR = {
   /** Tower-only extras stay hidden here until they're rebuilt for the roadway. */
   features: { audit: false, sensors: false, aiAnalyst: false, presentation: false, explode: true },
 
-  assistantExample: "Jun 1 2027",
+  assistantExample: "2027年6月1日",
 
   /** The authored scenes use Google Photorealistic 3D (see basemap.js). */
   photoreal: true,
@@ -412,7 +412,7 @@ const LINEAR = {
   report: {
     applicationNo: "04",
     owner: "Bayfront Infrastructure Partners",
-    contractNote: "Work-package allowance"
+    contractNote: "工種別予算枠"
   }
 };
 
@@ -431,29 +431,29 @@ LINEAR.financials = {
   currency: { code: "SGD", symbol: "S$" },
   dailyLiquidatedDamages: 25_000,
   milestones: [
-    { label: "M1 · West substructure complete", rate: 5_000 },
-    { label: "M2 · West deck complete (S01–S24)", rate: 8_000 },
-    { label: "M3 · Roadway open to traffic", rate: 12_000 }
+    { label: "M1 · 西工区 下部工完了", rate: 5_000 },
+    { label: "M2 · 西工区 床版完了（S01–S24）", rate: 8_000 },
+    { label: "M3 · 道路の供用開始", rate: 12_000 }
   ],
   // Highest-value overdue work at the 3 Aug 2027 status date (Fin_OverdueValue).
   delayedComponents: [
-    { label: "Girders · span S14", meta: "West · Ch 432 m · 14 d overdue", amount: 615_385 },
-    { label: "Girders · span S15", meta: "West · Ch 464 m · 7 d overdue", amount: 615_385 },
-    { label: "Girders · span S16", meta: "West · Ch 496 m · due now", amount: 615_385 },
-    { label: "Deck pour · span S12", meta: "West · Ch 368 m · 19 d overdue", amount: 399_585 },
-    { label: "Deck pour · span S13", meta: "West · Ch 400 m · 12 d overdue", amount: 399_585 },
-    { label: "Wearing course · zone Z02", meta: "West · Ch 192 m · 11 d overdue", amount: 399_585 },
-    { label: "Deck pour · span S14", meta: "West · Ch 432 m · 5 d overdue", amount: 399_585 },
-    { label: "Pier stems · P16", meta: "West · Ch 608 m · 18 d overdue", amount: 180_000 },
-    { label: "Pier stems · P17", meta: "West · Ch 640 m · 11 d overdue", amount: 180_000 },
-    { label: "Pile caps · P19", meta: "West · Ch 704 m · 14 d overdue", amount: 150_000 }
+    { label: "桁 · 径間 S14", meta: "西 · Ch 432 m · 14 日遅延", amount: 615_385 },
+    { label: "桁 · 径間 S15", meta: "西 · Ch 464 m · 7 日遅延", amount: 615_385 },
+    { label: "桁 · 径間 S16", meta: "西 · Ch 496 m · 期限到来", amount: 615_385 },
+    { label: "床版打設 · 径間 S12", meta: "西 · Ch 368 m · 19 日遅延", amount: 399_585 },
+    { label: "床版打設 · 径間 S13", meta: "西 · Ch 400 m · 12 日遅延", amount: 399_585 },
+    { label: "表層 · 区間 Z02", meta: "西 · Ch 192 m · 11 日遅延", amount: 399_585 },
+    { label: "床版打設 · 径間 S14", meta: "西 · Ch 432 m · 5 日遅延", amount: 399_585 },
+    { label: "橋脚柱 · P16", meta: "西 · Ch 608 m · 18 日遅延", amount: 180_000 },
+    { label: "橋脚柱 · P17", meta: "西 · Ch 640 m · 11 日遅延", amount: 180_000 },
+    { label: "フーチング · P19", meta: "西 · Ch 704 m · 14 日遅延", amount: 150_000 }
   ],
   changeOrders: [
-    { label: "COR-006 \u00b7 Utility diversion at Ch 420 m", meta: "Submitted", amount: 186_000 },
-    { label: "COR-009 \u00b7 West-front temporary access road", meta: "Submitted", amount: 142_500 },
-    { label: "COR-011 \u00b7 Extra bored-pile length, P14\u2013P16", meta: "In Review", amount: 118_000 },
-    { label: "COR-014 \u00b7 Noise barriers, East Coast Park", meta: "In Review", amount: 96_500 },
-    { label: "COR-017 \u00b7 Smart lighting controls", meta: "Pending", amount: 67_000 }
+    { label: "COR-006 \u00b7 Ch 420 m の埋設物移設", meta: "提出済み", amount: 186_000 },
+    { label: "COR-009 \u00b7 西工区の仮設進入路", meta: "提出済み", amount: 142_500 },
+    { label: "COR-011 \u00b7 場所打ち杭の延長（P14\u2013P16）", meta: "審査中", amount: 118_000 },
+    { label: "COR-014 \u00b7 遮音壁（イースト コースト パーク）", meta: "審査中", amount: 96_500 },
+    { label: "COR-017 \u00b7 スマート照明制御", meta: "保留中", amount: 67_000 }
   ]
 };
 

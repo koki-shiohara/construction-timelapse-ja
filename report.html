@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AIA G702 · Application for Payment · Meridian Tower</title>
+    <title>AIA G702 · 支払申請書 · Meridian Tower</title>
 
     <template data-device="phone">
       <link rel="stylesheet" href="./css/styles.css?v=83" />
@@ -39,7 +39,7 @@
         --mint: #4ade80;
         --amber: #fbbf24;
         --rose: #fb7185;
-        --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font: "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, -apple-system, sans-serif;
       }
 
       * {
@@ -600,12 +600,12 @@
   </head>
 
   <body data-help="report">
-    <noscript>Open Construction Timelapse on a tablet or computer with JavaScript enabled.</noscript>
+    <noscript>Construction Timelapse は、JavaScript を有効にしたタブレットまたはパソコンで開いてください。</noscript>
     <template data-device="supported">
     <div class="splash" id="splash">
       <div class="splash__inner">
         <div class="spinner"></div>
-        <div class="splash__text">Compiling AIA G702…</div>
+        <div class="splash__text">AIA G702 を作成しています…</div>
       </div>
     </div>
 
@@ -615,44 +615,44 @@
           <div class="brand__mark">&#9650;</div>
           <div>
             <div class="brand__name" id="rProject">Meridian Tower</div>
-            <div class="brand__sub" id="rPlace">Downtown Core District</div>
+            <div class="brand__sub" id="rPlace">ダウンタウン コア地区</div>
           </div>
         </div>
         <div class="head__badges">
-          <span class="pill pill--cyan">AIA Document G702</span>
-          <span class="pill" id="rAppNo">Application No. 07</span>
+          <span class="pill pill--cyan">AIA 書式 G702</span>
+          <span class="pill" id="rAppNo">申請番号 07</span>
         </div>
       </header>
 
       <div class="title">
-        <h1>Application &amp; Certificate for Payment</h1>
-        <p>Continuation Sheet · AIA Document G703</p>
+        <h1>支払申請書・支払証明書</h1>
+        <p>継続シート · AIA 書式 G703</p>
       </div>
 
       <div class="meta">
-        <span class="meta__chip">Billing Period <b id="mPeriod">—</b></span>
-        <span class="meta__chip">Issued <b id="mIssued">—</b></span>
-        <span class="meta__chip">Contract <b id="mContract">—</b></span>
-        <span class="meta__chip">To Owner <b id="rOwner">Meridian Development Partners</b></span>
+        <span class="meta__chip">請求期間 <b id="mPeriod">—</b></span>
+        <span class="meta__chip">発行日 <b id="mIssued">—</b></span>
+        <span class="meta__chip">契約金額 <b id="mContract">—</b></span>
+        <span class="meta__chip">発注者 <b id="rOwner">Meridian Development Partners</b></span>
       </div>
 
       <section class="hero">
         <div>
-          <div class="hero__label">Net Amount Due This Application</div>
+          <div class="hero__label">今回の支払請求額</div>
           <div class="hero__value" id="heroNet">$0</div>
           <div class="hero__note" id="heroNote">—</div>
         </div>
-        <div class="stamp"><span class="stamp__dot"></span> Certified for Payment</div>
+        <div class="stamp"><span class="stamp__dot"></span> 支払承認済み</div>
       </section>
 
       <section class="section">
-        <h2 class="section__title">Continuation Sheet — Work This Period</h2>
+        <h2 class="section__title">継続シート — 今回期間の工事</h2>
         <table class="g703">
           <thead>
             <tr>
-              <th>Description of Work</th>
-              <th class="num">Scheduled Value</th>
-              <th class="num">Completed This Period</th>
+              <th>工事内容</th>
+              <th class="num">契約内訳額</th>
+              <th class="num">今回期間の完了工事</th>
             </tr>
           </thead>
           <tbody id="g703Body"></tbody>
@@ -660,43 +660,43 @@
 
         <div class="totals">
           <div class="totals__row">
-            <span>Total Earned This Period</span><span class="v" id="tGross">—</span>
+            <span>今回期間の出来高合計</span><span class="v" id="tGross">—</span>
           </div>
           <div class="totals__row retain">
-            <span id="tRetainLabel">Less Retainage</span><span class="v" id="tRetain">—</span>
+            <span id="tRetainLabel">保留金控除</span><span class="v" id="tRetain">—</span>
           </div>
           <div class="totals__row net">
-            <span>Net Amount Due</span><span class="v" id="tNet">—</span>
+            <span>今回の支払請求額</span><span class="v" id="tNet">—</span>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <h2 class="section__title">Project Health — Earned Value</h2>
+        <h2 class="section__title">プロジェクトの健全性 — アーンド バリュー</h2>
         <div class="cards">
           <div class="card">
-            <div class="card__k">Original Contract</div>
+            <div class="card__k">当初契約金額</div>
             <div class="card__v" id="cContract">—</div>
-            <div class="card__note" id="cContractNote">Lump-sum GMP</div>
+            <div class="card__note" id="cContractNote">総額請負（GMP）</div>
           </div>
           <div class="card">
-            <div class="card__k">Cost to Date</div>
+            <div class="card__k">累計コスト</div>
             <div class="card__v" id="cCost">—</div>
             <div class="card__note" id="cCostNote">—</div>
             <div class="bar"><i id="cCostBar"></i></div>
           </div>
           <div class="card">
-            <div class="card__k">Est. at Completion</div>
+            <div class="card__k">完成時総コスト見込み</div>
             <div class="card__v" id="cEac">—</div>
             <div class="card__note up" id="cEacNote">—</div>
           </div>
           <div class="card">
-            <div class="card__k">Cost Performance (CPI)</div>
+            <div class="card__k">コスト効率指数（CPI）</div>
             <div class="card__v" id="cCpi">—</div>
             <div class="card__note" id="cCpiNote">—</div>
           </div>
           <div class="card">
-            <div class="card__k">Schedule Performance (SPI)</div>
+            <div class="card__k">スケジュール効率指数（SPI）</div>
             <div class="card__v" id="cSpi">—</div>
             <div class="card__note" id="cSpiNote">—</div>
           </div>
@@ -704,31 +704,31 @@
       </section>
 
       <section class="section">
-        <h2 class="section__title">Open Risk &amp; Variance</h2>
+        <h2 class="section__title">未解決のリスクと差異</h2>
         <div class="risks">
           <div class="risk rose">
-            <div class="risk__k">Delay Penalty Exposure</div>
+            <div class="risk__k">遅延損害金のリスク額</div>
             <div class="risk__v" id="rDelay">—</div>
           </div>
           <div class="risk amber">
-            <div class="risk__k">Delayed Components (overdue value)</div>
+            <div class="risk__k">遅延しているコンポーネント（期限超過分の金額）</div>
             <div class="risk__v" id="rDelayed">—</div>
           </div>
           <div class="risk cyan">
-            <div class="risk__k">Pending Change Orders</div>
+            <div class="risk__k">承認待ちの変更指示</div>
             <div class="risk__v" id="rCo">—</div>
           </div>
         </div>
       </section>
 
       <div class="actions">
-        <button class="btn btn--primary" id="btnCsv">&#8595;&nbsp; Download CSV</button>
-        <button class="btn btn--ghost" id="btnPrint">&#128424;&nbsp; Print / Save PDF</button>
+        <button class="btn btn--primary" id="btnCsv">&#8595;&nbsp; CSV をダウンロード</button>
+        <button class="btn btn--ghost" id="btnPrint">&#128424;&nbsp; 印刷 / PDF 保存</button>
       </div>
 
       <footer class="foot">
-        <span>Generated by <b>4D Construction Monitor</b> · <span id="fStamp">—</span></span>
-        <span>Illustrative, fictional figures — not a certified Application for Payment.</span>
+        <span>作成: <b>4D Construction Monitor</b> · <span id="fStamp">—</span></span>
+        <span>数値は架空の例示です。正式な支払申請書ではありません。</span>
       </footer>
     </main>
 
@@ -754,7 +754,7 @@
         if (a >= 1_000) return `${SYMBOL}${Math.round(n / 1_000)}k`;
         return money(n);
       };
-      const issued = new Date().toLocaleDateString("en-US", {
+      const issued = new Date().toLocaleDateString("ja-JP", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -773,10 +773,10 @@
         // Work-this-period split — fractions sum to 1 so the rows always total
         // f.draw.workCompleted exactly (last row absorbs any rounding).
         const lineDefs = [
-          { desc: "Div 03 — Concrete & Foundations", scheduled: 32_000_000, frac: 0.3 },
-          { desc: "Div 05 — Structural Steel", scheduled: 41_000_000, frac: 0.36 },
-          { desc: "Div 08 — Curtain Wall & Envelope", scheduled: 22_000_000, frac: 0.2 },
-          { desc: "Div 23 — MEP Rough-in", scheduled: 18_000_000, frac: 0.14 },
+          { desc: "Div 03 — コンクリート・基礎", scheduled: 32_000_000, frac: 0.3 },
+          { desc: "Div 05 — 構造用鋼材", scheduled: 41_000_000, frac: 0.36 },
+          { desc: "Div 08 — カーテンウォール・外皮", scheduled: 22_000_000, frac: 0.2 },
+          { desc: "Div 23 — 設備の先行配管・配線", scheduled: 18_000_000, frac: 0.14 },
         ];
         let allocated = 0;
         lineDefs.forEach((it, i) => {
@@ -796,12 +796,12 @@
           cpi: f.cpi,
           spi: f.spi,
           lines: lineDefs,
-          materials: { label: "Materials Presently Stored", amount: f.draw.materialsStored },
+          materials: { label: "現在の保管資材", amount: f.draw.materialsStored },
           gross,
           retainagePct: f.draw.retainagePct,
           retainage,
           net: gross - retainage,
-          delayLabel: `${compact(f.dailyLiquidatedDamages * 14)}/mo`,
+          delayLabel: `${compact(f.dailyLiquidatedDamages * 14)}/月`,
           delayed: f.delayedComponentsCost,
           pending: f.pendingChangeOrders,
         };
@@ -817,7 +817,7 @@
         ]);
         const data = await collectLayerStats(await loadWebSceneLayers(PROGRESS_WEBSCENE_ID));
         const m = financialModel(data.summary);
-        if (!m.contractValue) throw new Error("No cost data in the published layers");
+        if (!m.contractValue) throw new Error("公開レイヤーにコスト データがありません");
         const rank = (title) =>
           BUILDING_LAYERS.findIndex(
             (l) => l.id === title.replace(/\s*\(current\)\s*$/i, "").trim()
@@ -839,7 +839,7 @@
           cpi: m.cpi,
           spi: m.spi,
           lines,
-          materials: { label: "Materials Stored — Net Change", amount: m.draw.materials },
+          materials: { label: "保管資材 — 純増減", amount: m.draw.materials },
           gross: m.draw.gross,
           retainagePct: m.draw.retainagePct,
           retainage: m.draw.retainage,
@@ -858,27 +858,27 @@
         setText("mIssued", issued);
         setText("mContract", compact(fig.contractValue));
         setText("fStamp", issued);
-        setText("heroNote", `${money(fig.gross)} earned · less ${fig.retainagePct}% retainage`);
+        setText("heroNote", `出来高 ${money(fig.gross)} · 保留金 ${fig.retainagePct}% 控除後`);
 
         setText("tGross", money(fig.gross));
-        setText("tRetainLabel", `Less ${fig.retainagePct}% Retainage`);
+        setText("tRetainLabel", `保留金控除（${fig.retainagePct}%）`);
         setText("tRetain", `(${money(fig.retainage)})`);
         setText("tNet", money(fig.net));
 
         setText("cContract", money(fig.contractValue));
         setText("cCost", money(fig.costToDate));
-        setText("cCostNote", `${fig.expendedPct.toFixed(1)}% of contract expended`);
+        setText("cCostNote", `契約金額の ${fig.expendedPct.toFixed(1)}% を消化`);
         setText("cEac", money(fig.estAtCompletion));
         setText(
           "cEacNote",
-          overrun >= 0 ? `▲ ${compact(overrun)} over budget` : `▼ ${compact(-overrun)} under budget`
+          overrun >= 0 ? `▲ 予算超過 ${compact(overrun)}` : `▼ 予算内 ${compact(-overrun)}`
         );
         document.getElementById("cEacNote").className =
           "card__note " + (overrun >= 0 ? "up" : "good");
         setText("cCpi", fig.cpi.toFixed(2));
-        setText("cCpiNote", fig.cpi >= 1 ? "On or under budget" : "Earning below cost");
+        setText("cCpiNote", fig.cpi >= 1 ? "予算どおり、または予算内" : "出来高がコストを下回っています");
         setText("cSpi", fig.spi.toFixed(2));
-        setText("cSpiNote", fig.spi >= 1 ? "On or ahead of plan" : "Behind planned schedule");
+        setText("cSpiNote", fig.spi >= 1 ? "計画どおり、または前倒し" : "計画スケジュールより遅れています");
 
         setText("rDelay", fig.delayLabel);
         setText("rDelayed", money(fig.delayed));
@@ -898,29 +898,29 @@
         function buildCsv() {
           const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
           const rows = [
-            ["AIA G702/G703 — Application and Certificate for Payment"],
-            ["Project", PROJECT.name],
-            ["Application No.", APP_NO],
-            ["Billing Period", fig.period],
-            ["Issued", issued],
+            ["AIA G702/G703 — 支払申請書・支払証明書"],
+            ["プロジェクト", PROJECT.name],
+            ["申請番号", APP_NO],
+            ["請求期間", fig.period],
+            ["発行日", issued],
             [],
-            ["Description of Work", "Scheduled Value", "Completed This Period"],
+            ["工事内容", "契約内訳額", "今回期間の完了工事"],
             ...fig.lines.map((it) => [it.desc, Math.round(it.scheduled), Math.round(it.amount)]),
             [fig.materials.label, "", Math.round(fig.materials.amount)],
             [],
-            ["Total Earned This Period", "", Math.round(fig.gross)],
-            [`Less ${fig.retainagePct}% Retainage`, "", -Math.round(fig.retainage)],
-            ["Net Amount Due This Application", "", Math.round(fig.net)],
+            ["今回期間の出来高合計", "", Math.round(fig.gross)],
+            [`保留金控除（${fig.retainagePct}%）`, "", -Math.round(fig.retainage)],
+            ["今回の支払請求額", "", Math.round(fig.net)],
           ];
           return rows.map((r) => r.map(cell).join(",")).join("\n");
         }
 
         document.getElementById("btnCsv").onclick = () => {
-          const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8;" });
+          const blob = new Blob(["\uFEFF" + buildCsv()], { type: "text/csv;charset=utf-8;" });
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = `AIA_G702_Draw_${fig.period.replace(/[\s,–]+/g, "_")}.csv`;
+          link.download = `AIA_G702_Draw_${fig.period.replace(/[\s,–/\\:]+/g, "_")}.csv`;
           document.body.appendChild(link);
           link.click();
           link.remove();
@@ -929,10 +929,10 @@
       }
 
       // ---- Project header ----------------------------------------------------
-      document.title = `AIA G702 · Application for Payment · ${PROJECT.name}`;
+      document.title = `AIA G702 · 支払申請書 · ${PROJECT.name}`;
       setText("rProject", PROJECT.name);
       setText("rPlace", PROJECT.place);
-      setText("rAppNo", `Application No. ${APP_NO}`);
+      setText("rAppNo", `申請番号 ${APP_NO}`);
       setText("rOwner", PROJECT.report.owner);
       setText("cContractNote", PROJECT.report.contractNote);
 
@@ -975,7 +975,7 @@
         .catch((err) => {
           console.error("[REPORT]", err);
           const text = document.querySelector(".splash__text");
-          if (text) text.textContent = "Couldn't load the live project figures — please try again.";
+          if (text) text.textContent = "プロジェクトの最新の数値を読み込めませんでした。もう一度お試しください。";
         });
     </script>
     <script type="module" src="./js/help.js?v=10"></script>

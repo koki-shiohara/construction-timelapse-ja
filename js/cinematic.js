@@ -110,10 +110,10 @@ export function createCinematic(
   const STEP_MIN_MS = 120;
   const STEP_MAX_MS = 700;
 
-  const fmtDate = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "2-digit",
+  const fmtDate = new Intl.DateTimeFormat("ja-JP", {
     year: "numeric",
+    month: "long",
+    day: "numeric",
     timeZone: PROJECT.timeZone
   });
 
@@ -198,7 +198,7 @@ export function createCinematic(
     // while we wait for the scene to finish loading below.
     btn.classList.add("is-playing");
     icon.textContent = "\u275A\u275A";
-    label.textContent = "Pause";
+    label.textContent = "一時停止";
 
     // Let the whole scene stream in before locking the orbit pivot: reading
     // view.center while tiles are still loading puts the pivot in the wrong
@@ -230,7 +230,7 @@ export function createCinematic(
 
     btn.classList.remove("is-playing");
     icon.textContent = "\u25B6";
-    label.textContent = "Play";
+    label.textContent = "再生";
 
     if (catchUp && thumbMs !== shownMs) applyMs(thumbMs);
   }

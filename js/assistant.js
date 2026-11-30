@@ -57,10 +57,10 @@ function fractionOf(text) {
   return null;
 }
 
-const fmtDate = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "2-digit",
+const fmtDate = new Intl.DateTimeFormat("ja-JP", {
   year: "numeric",
+  month: "long",
+  day: "numeric",
   timeZone: PROJECT.timeZone
 });
 
@@ -94,20 +94,20 @@ function calendarDate(year, month, day) {
 
 // Charming-but-snarky replies for anything outside this tool's job description.
 const QUIPS = [
-  `Hard hat, not crystal ball — I only move the construction timeline. Give me a date or a build percentage (e.g. \u201C${EXAMPLE}\u201D or \u201C40%\u201D).`,
-  "That’s above my pay grade. I’m a one-trick crane: feed me a construction date or a build percentage and I’ll get to work.",
-  "Nice try! I’m not built for that. I scrub the build timeline — toss me a date or a percentage like \u201C60%\u201D.",
-  "I’d love to, but I only speak timeline. Request a construction date or a build percentage and we’re golden.",
-  "Beep boop — request denied (politely). I just slide the build through time. Try a date or a percentage, e.g. \u201Ca quarter\u201D.",
-  "I flunked everything except dates and percentages. Hand me one and watch me shine.",
-  "My talents are gloriously narrow: timeline dates and build percentages. Pick one and let’s build.",
-  "I’m all hard hat, no homework. Give me a construction date or a percentage like \u201C75%\u201D.",
-  "You’ve reached the timeline desk. We only stock dates and percentages — anything else is sold out.",
-  "Plot twist: I’m just a fancy slider. A date or a build percentage is all I crave.",
-  "Wrong floor! This elevator only stops at dates and build percentages.",
-  "I’d google that for you, but I’m strictly a timeline operator. Date or percentage, please.",
-  "Bold request. Sadly my superpower is limited to dates and build percentages — try one of those.",
-  "Let’s keep it on-site: a construction date or a percentage like \u201Chalfway\u201D and I’m on it."
+  `ヘルメットはかぶっていますが、占いはできません。動かせるのは施工タイムラインだけです。日付か進捗率を入力してください（例:「${EXAMPLE}」「40%」）。`,
+  "それは担当外です。こちらは一芸クレーンなので、施工日か進捗率をいただければすぐ動きます。",
+  "惜しい！それは対応していません。動かせるのは施工タイムラインだけです。日付か「60%」のような進捗率をどうぞ。",
+  "お役に立ちたいのですが、タイムラインの言葉しか話せません。施工日か進捗率を指定してください。",
+  "ピピッ — 丁重にお断りします。できるのは施工を時間軸で動かすことだけです。日付か進捗率（例:「4分の1」）をどうぞ。",
+  "日付と進捗率以外は全部赤点でした。どちらかをいただければ本領発揮します。",
+  "得意分野はとても狭く、タイムラインの日付と進捗率だけです。どちらかを選んで施工を進めましょう。",
+  "ヘルメットはあっても宿題はしません。施工日か「75%」のような進捗率をどうぞ。",
+  "こちらはタイムライン窓口です。取り扱いは日付と進捗率のみで、それ以外は品切れです。",
+  "実は、ちょっと高機能なスライダーにすぎません。欲しいのは日付か進捗率だけです。",
+  "階が違います！このエレベーターは日付と進捗率の階にしか止まりません。",
+  "検索して差し上げたいところですが、タイムライン専任のオペレーターです。日付か進捗率をお願いします。",
+  "大胆なご依頼ですね。残念ながら特技は日付と進捗率だけです。どちらかをお試しください。",
+  "現場の話に戻りましょう。施工日か「半分」のような語句をいただければすぐ対応します。"
 ];
 
 /**
@@ -191,9 +191,9 @@ export function createAssistant({ fullTimeExtent, onDate }) {
     log.scrollTop = log.scrollHeight;
   }
 
-  input.placeholder = `e.g. ${EXAMPLE}, 60%, halfway…`;
+  input.placeholder = `例: ${EXAMPLE}、60%、半分…`;
   bubble(
-    `Type a date or phrase to jump the build there — e.g. \u201C${EXAMPLE}\u201D, \u201C25%\u201D, \u201Ca quarter\u201D, \u201Chalfway\u201D, or \u201Ccompletion\u201D.`,
+    `日付や語句を入力すると、その時点の施工状況に移動します。例:「${EXAMPLE}」「25%」「4分の1」「半分」「完成」`,
     "bot"
   );
 
@@ -203,41 +203,61 @@ export function createAssistant({ fullTimeExtent, onDate }) {
    * @returns {{ date: Date, label: string } | null}
    */
   function parse(raw) {
-    const text = raw.trim().toLowerCase();
+    // 日本語入力に対応: 全角英数字を半角にし、「年月日」形式を解析できる形に変換
+    const text = raw
+      .normalize("NFKC")
+      .trim()
+      .toLowerCase()
+      .replace(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?/, "$1-$2-$3")
+      .replace(/(\d{4})\s*年\s*(\d{1,2})\s*月/, "$1-$2-1")
+      .replace(/^(\d{1,2})\s*月\s*(\d{1,2})\s*日?$/, "$1/$2")
+      .replace(/(\d{4})\/(\d{1,2})\/(\d{1,2})/, "$1-$2-$3")
+      .replace(/(\d)\s*分の\s*(\d)/, "$2/$1")
+      .replace(/パーセント/g, "%");
     if (!text) return null;
 
     const at = (ms) => new Date(Math.max(startMs, Math.min(endMs, ms)));
 
+    // Keyword anchors（日本語）
+    if (/(開始|着工|着手|起工|始め|はじめ|最初)/.test(text)) {
+      return { date: at(startMs), label: "着工" };
+    }
+    if (/(完成|完了|竣工|終了|終わり|最後|引き渡し|引渡し|上棟)/.test(text)) {
+      return { date: at(endMs), label: "完成" };
+    }
+    if (/(半分|中間|折り返し|真ん中|中盤)/.test(text)) {
+      return { date: at((startMs + endMs) / 2), label: "工期の中間" };
+    }
     // Keyword anchors
     if (/\b(start|begin|beginning|groundbreak|day\s*one|kick\s*off)\b/.test(text)) {
-      return { date: at(startMs), label: "the start of construction" };
+      return { date: at(startMs), label: "着工" };
     }
     if (/\b(end|finish|final|complete|completion|handover|done|topp?ed?\s*out)\b/.test(text)) {
-      return { date: at(endMs), label: "completion" };
+      return { date: at(endMs), label: "完成" };
     }
     if (/\b(half|halfway|midpoint|middle|mid)\b/.test(text)) {
-      return { date: at((startMs + endMs) / 2), label: "the halfway point" };
+      return { date: at((startMs + endMs) / 2), label: "工期の中間" };
     }
 
     // Fractions / quarters / thirds → percentage through the build
     const frac = fractionOf(text);
     if (frac != null) {
       const p = Math.round(frac * 100);
-      return { date: at(startMs + frac * (endMs - startMs)), label: `${p}% through the build` };
+      return { date: at(startMs + frac * (endMs - startMs)), label: `工程の ${p}% 時点` };
     }
 
     // Percent through the build
     const pct = text.match(/(\d{1,3})\s*(%|percent)/);
     if (pct) {
       const p = Math.max(0, Math.min(100, Number(pct[1])));
-      return { date: at(startMs + (p / 100) * (endMs - startMs)), label: `${p}% through the build` };
+      return { date: at(startMs + (p / 100) * (endMs - startMs)), label: `工程の ${p}% 時点` };
     }
 
     // A bare whole number 0–100 (no % sign) is read as a percentage.
     const bare = text.match(/^(\d{1,3})$/);
     if (bare && Number(bare[1]) <= 100) {
       const p = Number(bare[1]);
-      return { date: at(startMs + (p / 100) * (endMs - startMs)), label: `${p}% through the build` };
+      return { date: at(startMs + (p / 100) * (endMs - startMs)), label: `工程の ${p}% 時点` };
     }
 
     // ISO date  2025-11-01
@@ -318,7 +338,7 @@ export function createAssistant({ fullTimeExtent, onDate }) {
     }
 
     onDate(hit.date);
-    bubble(`Jumping to ${hit.label} \u2014 ${fmtDate.format(hit.date)}.`, "bot");
+    bubble(`${hit.label}（${fmtDate.format(hit.date)}）に移動します。`, "bot");
   });
 
   return { open, close };

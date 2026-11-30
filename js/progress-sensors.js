@@ -27,7 +27,7 @@ import { liveStore, setLocationsVisible, setTypeVisible, gasAssess } from "./vel
 import { VELOCITY } from "./velocity.js";
 import { escHtml, srcChip, miniRow } from "./iot-panel-template.mjs";
 
-const SITE = { label: "Zürich, CH", tz: "Europe/Zurich", lat: 47.4133, lon: 8.6142 };
+const SITE = { label: "チューリッヒ（スイス）", tz: "Europe/Zurich", lat: 47.4133, lon: 8.6142 };
 
 // --- Live open data ----------------------------------------------------------
 // Real temperature, humidity and air quality for the job-site coordinates come
@@ -348,23 +348,21 @@ function stepBi(v, t) {
   return 0;
 }
 
-const AQI_LABELS = ["Good", "Moderate", "Sensitive", "Unhealthy"];
+const AQI_LABELS = ["良好", "普通", "敏感な人に影響", "健康に悪影響"];
 const NAMES = {
-  temp: "temperature",
-  humidity: "humidity",
-  wind: "wind",
-  aqi: "air quality",
-  dust: "dust",
-  gas: "gas levels",
-  noise: "noise"
+  temp: "気温",
+  humidity: "湿度",
+  wind: "風速",
+  aqi: "大気質",
+  dust: "粉じん",
+  gas: "ガス濃度",
+  noise: "騒音"
 };
 
 function joinNames(list) {
   if (list.length <= 1) return list[0] || "";
-  if (list.length === 2) return `${list[0]} and ${list[1]}`;
-  return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+  return list.join("、");
 }
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Overall work-readiness assessment from per-reading severity levels (0–3). */
 function assess(levels) {
@@ -376,31 +374,31 @@ function assess(levels) {
   if (max === 0) {
     return {
       color,
-      head: "Good to work",
-      detail: "All site conditions are within safe limits for construction."
+      head: "作業可能",
+      detail: "現場の状況はすべて、施工の安全基準内です。"
     };
   }
   if (max === 1) {
     const items = namesAt(1);
     return {
       color,
-      head: "Good — minor watch",
-      detail: `Conditions are fine for work; ${joinNames(items)} ${items.length > 1 ? "are" : "is"} slightly elevated.`
+      head: "良好 — 軽度の注意",
+      detail: `作業に支障はありませんが、${joinNames(items)}がやや高くなっています。`
     };
   }
   if (max === 2) {
     const items = namesAt(2);
     return {
       color,
-      head: "Caution — monitor closely",
-      detail: `${cap(joinNames(items))} ${items.length > 1 ? "are" : "is"} outside the ideal range. Monitor crews and apply mitigations.`
+      head: "警戒 — 注意して監視",
+      detail: `${joinNames(items)}が望ましい範囲を外れています。作業員の様子を確認し、対策を講じてください。`
     };
   }
   const items = namesAt(3);
   return {
     color,
-    head: "Pause affected work",
-    detail: `${cap(joinNames(items))} ${items.length > 1 ? "have" : "has"} reached unsafe levels. Pause the affected activities until readings recover.`
+    head: "該当作業を中断",
+    detail: `${joinNames(items)}が危険な水準に達しています。測定値が回復するまで、該当する作業を中断してください。`
   };
 }
 
@@ -474,10 +472,10 @@ function paint(now = new Date()) {
   const gw = $("snGasWatch");
   if (gw) {
     if (gasA.drivers.length) {
-      gw.textContent = `${VELOCITY.gas.categories[gasLvl]} · ${gasA.drivers.map((d) => d.label).join(", ")}`;
+      gw.textContent = `${VELOCITY.gas.categories[gasLvl]} · ${gasA.drivers.map((d) => d.label).join("、")}`;
       gw.style.color = SCALE[gasLvl];
     } else {
-      gw.textContent = "All clear";
+      gw.textContent = "異常なし";
       gw.style.color = "";
     }
   }
@@ -502,7 +500,7 @@ function paint(now = new Date()) {
 }
 
 // --- Expanded "full detail" view ---------------------------------------------
-const COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+const COMPASS16 = ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"];
 const compass16 = (deg) => COMPASS16[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
 const GAS_LABEL = { CO_ppm: "CO", CO2_ppm: "CO₂", NO2_ugm3: "NO₂", O3_ugm3: "O₃", VOC_ppb: "VOC", CH4_ppm: "CH₄" };
 const GAS_KEY = { CO_ppm: "co", CO2_ppm: "co2", NO2_ugm3: "no2", O3_ugm3: "o3", VOC_ppb: "voc", CH4_ppm: "ch4" };
@@ -543,20 +541,20 @@ function paintDetail() {
     const gl = $("dpGasList");
     if (gl) {
       gl.textContent = gasA.drivers.length
-        ? `Watching ${gasA.drivers.map((d) => d.label).join(", ")}`
-        : "All six gases within limits";
+        ? `注意: ${gasA.drivers.map((d) => d.label).join("、")}`
+        : "6 種類のガスはすべて基準内";
     }
   }
 
   const sources = $("sensorSources");
   if (sources) {
-    const wx = liveFresh() ? { text: "Open-Meteo", color: "#34d399" } : { text: "model", color: "#94a3b8" };
+    const wx = liveFresh() ? { text: "Open-Meteo", color: "#34d399" } : { text: "モデル推定", color: "#94a3b8" };
     sources.innerHTML =
-      srcChip("Wind", liveStore.conn.wind) +
-      srcChip("Noise", liveStore.conn.noise) +
-      srcChip("Dust", liveStore.conn.dust) +
-      srcChip("Gas", liveStore.conn.gas) +
-      `<span class="src-chip" style="grid-column:1 / -1"><span class="src-chip__dot" style="background:${wx.color};box-shadow:0 0 8px -1px ${wx.color}"></span><span class="src-chip__name">Weather · temp / humidity / AQI</span><span class="src-chip__state">${wx.text}</span></span>`;
+      srcChip("風速", liveStore.conn.wind) +
+      srcChip("騒音", liveStore.conn.noise) +
+      srcChip("粉じん", liveStore.conn.dust) +
+      srcChip("ガス", liveStore.conn.gas) +
+      `<span class="src-chip" style="grid-column:1 / -1"><span class="src-chip__dot" style="background:${wx.color};box-shadow:0 0 8px -1px ${wx.color}"></span><span class="src-chip__name">気象 · 気温 / 湿度 / AQI</span><span class="src-chip__state">${wx.text}</span></span>`;
   }
 
   const wd = $("windDetail");
@@ -565,10 +563,10 @@ function paintDetail() {
     const wcol = (v) => SCALE[stepUp(v, WIND_LADDER)]; // crane-ops ladder — matches the compact wind row
     const dir = w.dir != null ? `${Math.round(w.dir)}° ${compass16(w.dir)}` : "—";
     wd.innerHTML =
-      miniRow("Speed", w.category ? escHtml(w.category) : "", w.speed != null ? w.speed.toFixed(1) : "—", "m/s", w.speed != null ? wcol(w.speed) : null) +
-      miniRow("Gust", "", w.gust != null ? w.gust.toFixed(1) : "—", "m/s", w.gust != null ? wcol(w.gust) : null) +
-      miniRow("Direction", "from", dir, "", null) +
-      miniRow("Elevation", "crane top", w.elev != null ? Math.round(w.elev) : "—", "m", null);
+      miniRow("風速", w.category ? escHtml(w.category) : "", w.speed != null ? w.speed.toFixed(1) : "—", "m/s", w.speed != null ? wcol(w.speed) : null) +
+      miniRow("最大瞬間風速", "", w.gust != null ? w.gust.toFixed(1) : "—", "m/s", w.gust != null ? wcol(w.gust) : null) +
+      miniRow("風向", "", dir, "", null) +
+      miniRow("高さ", "クレーン頂部", w.elev != null ? Math.round(w.elev) : "—", "m", null);
   }
 
   const nd = $("noiseDetail");
@@ -578,7 +576,7 @@ function paintDetail() {
         const r = liveStore.noise.bySensor[s.id];
         const v = r && r.v != null ? r.v : null;
         const color = v != null ? SCALE[stepUp(v, NOISE_LADDER)] : null;
-        return miniRow(s.label, s.offsite ? "off-site" : "boundary", v != null ? Math.round(v) : "—", "dBA", color, s.offsite);
+        return miniRow(s.label, s.offsite ? "敷地外" : "敷地境界", v != null ? Math.round(v) : "—", "dBA", color, s.offsite);
       })
       .join("");
   }
@@ -613,7 +611,7 @@ function paintDetail() {
 
 /** Refresh the site-local clock in both panels' meta lines. */
 function paintClock(now = new Date()) {
-  const t = `${siteParts(now).clock} local`;
+  const t = `現地時刻 ${siteParts(now).clock}`;
   const a = $("sensorClock");
   if (a) a.textContent = t;
   const b = $("sensorClockDetail");
@@ -638,7 +636,7 @@ function renderLocControls() {
     btn.setAttribute("aria-pressed", locState.shown ? "true" : "false");
     btn.classList.toggle("is-on", locState.shown);
     const txt = btn.querySelector(".loc-toggle__txt");
-    if (txt) txt.textContent = locState.shown ? "Hide Sensor Locations" : "Show Sensor Locations";
+    if (txt) txt.textContent = locState.shown ? "センサーの位置を非表示" : "センサーの位置を表示";
   });
   document.querySelectorAll(".loc-chips").forEach((grp) => grp.classList.toggle("is-disabled", !locState.shown));
   document.querySelectorAll(".loc-chip").forEach((chip) => {
@@ -720,7 +718,7 @@ export function createSensorPanel() {
   collapse?.addEventListener("click", () => {
     const collapsed = panel.classList.toggle("is-collapsed");
     collapse.textContent = collapsed ? "+" : "–";
-    collapse.setAttribute("aria-label", collapsed ? "Expand sensor panel" : "Collapse sensor panel");
+    collapse.setAttribute("aria-label", collapsed ? "センサー パネルを展開" : "センサー パネルを折りたたむ");
   });
 
   // Summary ⇄ detail are two separate panels; opening one closes the other.

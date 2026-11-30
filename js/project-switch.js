@@ -9,6 +9,10 @@
 
 import { PROJECTS, PROJECT_ID, PROJECT, pageHref } from "./config.js?v=15";
 
+/** プロジェクト種別の表示名 */
+const KIND_JA = { Vertical: "建築", Linear: "線状インフラ" };
+const kindJa = (kind) => KIND_JA[kind] ?? kind;
+
 const page = `./${location.pathname.split("/").pop() || "index.html"}`;
 
 /** Point every in-app link at the right project (rerun when the URL changes). */
@@ -23,8 +27,8 @@ function refreshLinks() {
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
     link.title = active
-      ? `Viewing the ${project.kind.toLowerCase()} project — ${project.name}`
-      : `Switch to the ${project.kind.toLowerCase()} project — ${project.name}`;
+      ? `${kindJa(project.kind)}プロジェクトを表示中 — ${project.name}`
+      : `${kindJa(project.kind)}プロジェクトに切り替え — ${project.name}`;
   }
   for (const link of document.querySelectorAll("[data-page-link]")) {
     link.href = pageHref(link.dataset.pageLink);
@@ -37,7 +41,7 @@ function applyProjectText() {
   for (const el of document.querySelectorAll("[data-title-noun]")) {
     el.title = el.dataset.titleNoun.replace("{noun}", PROJECT.noun);
   }
-  if (PROJECT_ID !== "vertical") document.title = `${PROJECT.kind} · ${document.title}`;
+  if (PROJECT_ID !== "vertical") document.title = `${kindJa(PROJECT.kind)} · ${document.title}`;
 }
 
 refreshLinks();

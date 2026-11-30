@@ -39,11 +39,11 @@ export function compact(n) {
 function periodLabel(start, end) {
   const s = Date.parse(start);
   const e = Date.parse(end);
-  if (!Number.isFinite(s) || !Number.isFinite(e)) return "Current period";
-  const fmt = new Intl.DateTimeFormat("en-US", {
+  if (!Number.isFinite(s) || !Number.isFinite(e)) return "今回の期間";
+  const fmt = new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
     month: "short",
     day: "numeric",
-    year: "numeric",
     timeZone: PROJECT.timeZone,
   });
   return fmt.formatRange ? fmt.formatRange(s, e) : `${fmt.format(s)} – ${fmt.format(e)}`;
@@ -170,26 +170,26 @@ export function renderFinancialPanel(summary = {}) {
   setText(
     "finEacNote",
     overrun > 0
-      ? `▲ ${compact(overrun)} over budget`
-      : `▼ ${compact(-overrun)} under budget`
+      ? `▲ 予算超過 ${compact(overrun)}`
+      : `▼ 予算内 ${compact(-overrun)}`
   );
 
   // --- EVM health check ------------------------------------------------------
   setText("finCpi", m.cpi.toFixed(2));
   setText("finSpi", m.spi.toFixed(2));
-  setText("finCpiSub", `Earning ${SYMBOL}${m.cpi.toFixed(2)} per ${SYMBOL}1 spent`);
+  setText("finCpiSub", `${SYMBOL}1 の支出あたり ${SYMBOL}${m.cpi.toFixed(2)} の出来高`);
   setText(
     "finSpiSub",
-    `${Math.round(effective)}% effective vs ${Math.round(m.planned)}% planned`
+    `計画 ${Math.round(m.planned)}% に対し実質 ${Math.round(effective)}%`
   );
 
   // --- Current billing draw --------------------------------------------------
   const d = m.draw;
   setText("finDrawPeriod", d.period);
   setText("finWork", money(d.work));
-  setText("finMaterialsLabel", d.materials < 0 ? "Materials Stored (net)" : "Materials Stored");
+  setText("finMaterialsLabel", d.materials < 0 ? "保管資材（純増減）" : "保管資材");
   setText("finMaterials", money(d.materials));
-  setText("finRetainageLabel", `Less Retainage (${d.retainagePct}%)`);
+  setText("finRetainageLabel", `保留金控除（${d.retainagePct}%）`);
   setText("finRetainage", `-${money(d.retainage)}`);
   setText("finNet", money(d.net));
   countTargets.finCostToDate = m.costToDate;
@@ -199,49 +199,49 @@ export function renderFinancialPanel(summary = {}) {
   setText("finDelay", money(delayImpact));
   setText(
     "finDelaySub",
-    `Penalty for ${delayDays} day${delayDays === 1 ? "" : "s"} behind schedule`
+    `${delayDays} 日の遅れに対する損害金`
   );
   setText("finComp", money(m.delayedCost));
-  setText("finCompSub", `Value of ${count(behind)} overdue components on map`);
+  setText("finCompSub", `地図上の期限超過 ${count(behind)} 件の金額`);
   setText("finChange", money(m.pending));
   const env = ENVIRONMENTAL_RISK;
   setText("finEnv", money(env.total));
   setText(
     "finEnvSub",
-    `${env.windDaysLost} wind \u00b7 ${env.heatAdvisories} heat \u00b7 ${env.gasStandDowns} air-quality holds`
+    `強風 ${env.windDaysLost} \u00b7 高温 ${env.heatAdvisories} \u00b7 大気質 ${env.gasStandDowns} 件の中断`
   );
 
   // Feed the themed drill-down windows with the live totals + subtitles. The
   // roadway's liquidated damages break down by sectional-completion milestone.
   const milestones = FINANCIALS.milestones?.map((ms) => ({
     label: ms.label,
-    meta: `+${delayDays} d \u00b7 ${compact(ms.rate)}/day`,
+    meta: `+${delayDays} 日 \u00b7 ${compact(ms.rate)}/日`,
     amount: ms.rate * delayDays,
   }));
   refreshRiskContext({
     schedule: {
       total: delayImpact,
-      sub: `${delayDays} critical-path day${delayDays === 1 ? "" : "s"} behind schedule`,
+      sub: `クリティカル パスで ${delayDays} 日の遅れ`,
       ...(milestones ? { rows: milestones } : {}),
     },
     delayed: {
       total: m.delayedCost,
-      sub: `${count(behind)} overdue components on the 3D map`,
+      sub: `3D マップ上の期限超過コンポーネント ${count(behind)} 件`,
     },
     pending: {
       total: m.pending,
-      sub: "Submitted CORs not yet in the contract sum",
+      sub: "提出済みで、まだ契約金額に含まれていない変更指示",
     },
     environmental: {
       total: env.total,
-      sub: `${env.windDaysLost} wind hold${env.windDaysLost === 1 ? "" : "s"} \u00b7 ${env.heatAdvisories} heat advisor${env.heatAdvisories === 1 ? "y" : "ies"} \u00b7 ${env.gasStandDowns} gas evacuation${env.gasStandDowns === 1 ? "" : "s"} flagged by site sensors`,
+      sub: `現場センサーが検知: 強風による中断 ${env.windDaysLost} 件 \u00b7 高温注意 ${env.heatAdvisories} 件 \u00b7 ガスによる退避 ${env.gasStandDowns} 件`,
     },
   });
 
   // --- Header subtitle -------------------------------------------------------
   setText(
     "finSub",
-    `~${compact(delayImpact)} delay penalty · ${count(behind)} at risk`
+    `遅延損害金 約${compact(delayImpact)} · リスク ${count(behind)} 件`
   );
 }
 
@@ -324,10 +324,10 @@ function wireBillingButton() {
     button.classList.toggle("is-loading", state === "loading");
     button.classList.toggle("is-success", state === "success");
     button.disabled = state !== "idle";
-    if (state === "loading") label.textContent = "Compiling AIA G702 Report…";
+    if (state === "loading") label.textContent = "AIA G702 レポートを作成中…";
     else if (state === "success")
       // Truncated to two decimals, like the tower's original "$5.41M".
-      label.textContent = `Report Opened - ${SYMBOL}${(Math.floor(model.draw.net / 1e4) / 100).toFixed(2)}M Due`;
+      label.textContent = `レポートを開きました（請求額 ${SYMBOL}${(Math.floor(model.draw.net / 1e4) / 100).toFixed(2)}M）`;
     else label.textContent = idleLabel;
   };
 
@@ -359,19 +359,19 @@ function wireRiskFilters() {
 
   const BANNERS = {
     schedule: {
-      text: "Map Overlay Active: Isolating critical path schedule impacts…",
+      text: "マップ オーバーレイ: クリティカル パスへのスケジュール影響を分離表示中…",
       tone: "is-rose",
     },
     delayed: {
-      text: () => `Map Overlay Active: Highlighting ${count(model.behind)} overdue components…`,
+      text: () => `マップ オーバーレイ: 期限超過のコンポーネント ${count(model.behind)} 件を強調表示中…`,
       tone: "is-amber",
     },
     pending: {
-      text: "Map Overlay Active: Viewing geometry for pending CORs…",
+      text: "マップ オーバーレイ: 承認待ちの変更指示のジオメトリを表示中…",
       tone: "is-cyan",
     },
     environmental: {
-      text: "Map Overlay Active: Locating sensor-flagged wind & air-quality zones…",
+      text: "マップ オーバーレイ: センサーが検知した強風・大気質のゾーンを表示中…",
       tone: "is-violet",
     },
   };
@@ -425,17 +425,17 @@ function wireRiskFilters() {
 function downloadAiaCsv() {
   const d = model.draw;
   const csv = [
-    "AIA G702 — Application for Payment",
-    `Billing Period,"${d.period}"`,
+    "AIA G702 — 支払申請書",
+    `請求期間,"${d.period}"`,
     "",
-    "Line,Amount",
-    `Work Completed This Period,${Math.round(d.work)}`,
-    `Materials Presently Stored,${Math.round(d.materials)}`,
-    `Total Earned This Period,${Math.round(d.gross)}`,
-    `Less ${d.retainagePct}% Retainage,-${Math.round(d.retainage)}`,
-    `Net Amount Due,${Math.round(d.net)}`,
+    "項目,金額",
+    `今回期間の完了工事,${Math.round(d.work)}`,
+    `現在の保管資材,${Math.round(d.materials)}`,
+    `今回期間の出来高合計,${Math.round(d.gross)}`,
+    `保留金控除（${d.retainagePct}%）,-${Math.round(d.retainage)}`,
+    `今回の支払請求額,${Math.round(d.net)}`,
   ].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

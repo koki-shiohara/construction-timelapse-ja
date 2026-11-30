@@ -40,10 +40,10 @@ function showBootError(message) {
 }
 
 window.addEventListener("error", (e) =>
-  showBootError(`Script error: ${e.message}`)
+  showBootError(`スクリプト エラー: ${e.message}`)
 );
 window.addEventListener("unhandledrejection", (e) =>
-  showBootError(`Load error: ${e.reason?.message ?? e.reason}`)
+  showBootError(`読み込みエラー: ${e.reason?.message ?? e.reason}`)
 );
 
 async function boot() {
@@ -52,7 +52,7 @@ async function boot() {
   // Watchdog: if the scene never becomes ready, say so instead of hanging.
   const watchdog = setTimeout(() => {
     showBootError(
-      "Scene is taking unusually long to load — check the browser console (F12) for the underlying error."
+      "シーンの読み込みに時間がかかっています。原因はブラウザーのコンソール（F12）で確認してください。"
     );
   }, 20000);
 
@@ -60,7 +60,7 @@ async function boot() {
     await view.when();
   } catch (err) {
     clearTimeout(watchdog);
-    showBootError(`Unable to load WebScene: ${err?.message ?? err}`);
+    showBootError(`WebScene を読み込めませんでした: ${err?.message ?? err}`);
     return;
   }
   clearTimeout(watchdog);
@@ -96,7 +96,7 @@ async function boot() {
     labelFormatFunction: (value) => {
       const fmt = (d) =>
         d instanceof Date
-          ? d.toLocaleDateString("en-US", { month: "short", year: "2-digit" })
+          ? d.toLocaleDateString("ja-JP", { year: "numeric", month: "short" })
           : d;
       return Array.isArray(value) ? value.map(fmt).join(" – ") : fmt(value);
     }
@@ -170,7 +170,7 @@ async function boot() {
     onChange: (mode) =>
       explode.setEnabled(
         mode !== "photoreal",
-        "Exploded view works on the dark basemap — turn Photorealistic 3D off to use it"
+        "分解表示はダーク ベースマップでのみ使えます。使うにはフォトリアリスティック 3D をオフにしてください"
       )
   });
 
@@ -187,7 +187,7 @@ async function boot() {
   // every element (timeline at completion) behind the veil, then rewind, so
   // playback never shows parts of the route late or out of order.
   if (CORRIDOR) {
-    setBootText("Loading the roadway model");
+    setBootText("道路モデルを読み込んでいます");
     cinematic.scrubTo(fullTimeExtent.end);
     const loaded = (async () => {
       const layerViews = await Promise.all(

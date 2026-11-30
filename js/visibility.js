@@ -4,7 +4,18 @@
 
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
 
-import { PROJECT, layerLabel } from "./config.js?v=15";
+import { layerLabel } from "./config.js?v=15";
+
+/** 周辺・ベースマップ レイヤーの表示名（WebScene のタイトル → 日本語）。該当しなければ原文のまま。 */
+const CONTEXT_JA = {
+  constructionobjects: "工事用仮設物",
+  buildings: "周辺建物",
+  placesandlabels: "地名・ラベル",
+  swissbuildings3d: "周辺建物（SwissBuildings3D）"
+};
+function contextLabel(title = "") {
+  return CONTEXT_JA[title.replace(/[\s_]/g, "").toLowerCase()] ?? title;
+}
 
 /**
  * Build a compact, glassy layer list on the right that toggles each 3D
@@ -36,19 +47,20 @@ export function createLayerVisibility(scene) {
       const li = document.createElement("li");
       li.className = "toggle-row";
 
-      const title = PROJECT.relabelLayers ? layerLabel(layer.title) : layer.title;
+      // 日本語版: どちらのプロジェクトでも設定ラベル（日本語）で表示し、周辺レイヤーは CONTEXT_JA で訳す
+      const title = contextLabel(layerLabel(layer.title));
       const name = document.createElement("span");
       name.className = "toggle-name";
       name.textContent = title;
 
       const label = document.createElement("label");
       label.className = "switch";
-      label.title = `Toggle ${title}`;
+      label.title = `${title} の表示を切り替え`;
 
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = layer.visible;
-      input.setAttribute("aria-label", `Show ${title}`);
+      input.setAttribute("aria-label", `${title} を表示`);
       input.addEventListener("change", () => {
         layer.visible = input.checked;
         // Static (non-time-aware) layers must ignore the TimeSlider so they stay
@@ -88,7 +100,7 @@ export function createLayerVisibility(scene) {
     toggle.addEventListener("click", () => {
       const collapsed = panel.classList.toggle("is-collapsed");
       toggle.textContent = collapsed ? "+" : "\u2013";
-      toggle.title = collapsed ? "Expand layers" : "Minimize layers";
+      toggle.title = collapsed ? "レイヤーを展開" : "レイヤーを最小化";
     });
   }
 }

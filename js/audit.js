@@ -190,34 +190,34 @@ function specFailingWhere(spec) {
 
 /** Human label for a requirement facet (the raw IFC / property term). */
 function requirementLabel(req) {
-  if (req.kind === "attribute") return `Attribute · ${req.name}`;
+  if (req.kind === "attribute") return `属性 · ${req.name}`;
   if (req.kind === "property") return `${req.propertySet}.${req.baseName}`;
   if (req.kind === "classification") {
-    return `Classification · ${req.system?.join(" / ") || "any recognised system"}`;
+    return `分類 · ${req.system?.join(" / ") || "任意の分類体系"}`;
   }
-  return "Requirement";
+  return "要件";
 }
 
 // Plain-English names for the common requirement facets, so a non-technical
 // audience reads what is being checked; the raw term stays available on hover.
 const REQUIREMENT_PLAIN = {
-  globalid: "Unique ID",
-  name: "Name",
-  predefinedtype: "Element type",
-  scheduledphase: "Scheduled phase",
-  plannedstartdate: "Planned start date",
-  plannedfinishdate: "Planned finish date",
-  constructionstatus: "Construction status",
-  firerating: "Fire rating",
-  loadbearing: "Load-bearing",
-  isexternal: "External or internal",
-  thermaltransmittance: "Thermal performance (U-value)"
+  globalid: "一意の ID",
+  name: "名称",
+  predefinedtype: "要素タイプ",
+  scheduledphase: "予定工程",
+  plannedstartdate: "予定開始日",
+  plannedfinishdate: "予定終了日",
+  constructionstatus: "施工状況",
+  firerating: "耐火等級",
+  loadbearing: "耐力要素かどうか",
+  isexternal: "外部か内部か",
+  thermaltransmittance: "断熱性能（U 値）"
 };
 
 /** Plain-English label + the raw technical term (kept for a hover tooltip). */
 function requirementPlain(req) {
   const technical = requirementLabel(req);
-  if (req.kind === "classification") return { label: "Classification code", tag: technical };
+  if (req.kind === "classification") return { label: "分類コード", tag: technical };
   const key = req.kind === "attribute" ? req.name : req.kind === "property" ? req.baseName : null;
   const plain = key ? REQUIREMENT_PLAIN[String(key).toLowerCase()] : null;
   return plain ? { label: plain, tag: technical } : { label: technical, tag: null };
@@ -225,8 +225,8 @@ function requirementPlain(req) {
 
 /** A short, human evidence string derived from the observed statistics. */
 function evidenceText(field, s) {
-  if (!s || !s.hasField) return "property not in model";
-  if (s.populated === 0) return "present but empty";
+  if (!s || !s.hasField) return "モデルにプロパティなし";
+  if (s.populated === 0) return "プロパティはあるが値が空";
   const st = s.stats ?? {};
   if (typeof st.min === "number" && typeof st.max === "number") {
     const fmt = (n) => Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -238,7 +238,7 @@ function evidenceText(field, s) {
     const vals = st.mostFrequentValues.slice(0, 3).map((v) => v.value);
     return st.mostFrequentValues.length > 3 ? `${vals.join(", ")}, …` : vals.join(", ");
   }
-  return `${s.populated.toLocaleString()} populated`;
+  return `${s.populated.toLocaleString()} 件入力済み`;
 }
 
 // ---------- audit engine -----------------------------------------------------
@@ -343,7 +343,7 @@ async function runAudit(idsModel, layerByTitle) {
 
 // ---------- rendering --------------------------------------------------------
 
-const STATUS_LABEL = { pass: "Pass", partial: "Partial", fail: "Fail", "n/a": "N/A" };
+const STATUS_LABEL = { pass: "合格", partial: "一部合格", fail: "不合格", "n/a": "対象外" };
 
 /** Turn a status into a CSS-safe class suffix ("n/a" → "na"). */
 function statusClass(status) {
@@ -371,15 +371,15 @@ function renderSummary(result) {
 
   const score = elt("div", "audit-score");
   score.style.setProperty("--pct", String(pct));
-  score.append(elt("strong", null, `${pct}%`), elt("small", null, "checks pass"));
+  score.append(elt("strong", null, `${pct}%`), elt("small", null, "合格率"));
 
   const meta = elt("div", "audit-summary__meta");
-  meta.append(elt("span", "kicker", "openBIM validation"));
+  meta.append(elt("span", "kicker", "openBIM 検証"));
   const title = elt("h2", "audit-panel__title", result.info.title);
   meta.append(title);
   const sub = elt("p", "audit-summary__sub");
   const bits = [
-    result.info.milestone && `Milestone: ${result.info.milestone}`,
+    result.info.milestone && `マイルストーン: ${result.info.milestone}`,
     result.info.version && `IDS v${result.info.version}`
   ].filter(Boolean);
   sub.textContent = bits.join("  ·  ");
@@ -387,9 +387,9 @@ function renderSummary(result) {
 
   const tally = elt("div", "audit-tally");
   tally.append(
-    tallyItem("pass", result.tally.pass, "passed"),
-    tallyItem("partial", result.tally.partial, "partial"),
-    tallyItem("fail", result.tally.fail, "failed")
+    tallyItem("pass", result.tally.pass, "合格"),
+    tallyItem("partial", result.tally.partial, "一部合格"),
+    tallyItem("fail", result.tally.fail, "不合格")
   );
   meta.append(tally);
 
@@ -419,7 +419,7 @@ function renderRequirement(r) {
 function renderLayerRow(specLayer, onFocus) {
   const row = elt("button", "audit-layer");
   row.type = "button";
-  row.title = `Isolate & frame ${specLayer.title} in the 3D model`;
+  row.title = `${specLayer.title} を 3D モデルで分離表示してズーム`;
 
   const dot = elt("span", `audit-dot audit-dot--${specLayer.status}`);
   const name = elt("span", "audit-layer__name", specLayer.title);
@@ -447,8 +447,8 @@ function renderSpec(spec, onFocus, bcf) {
   const idTag = spec.identifier ? `${spec.identifier} · ` : "";
   heading.append(elt("span", "audit-spec__name", `${idTag}${spec.name}`));
   const ratio = spec.applicable
-    ? `${spec.compliant.toLocaleString()} of ${spec.applicable.toLocaleString()} elements compliant`
-    : "no applicable elements";
+    ? `${spec.applicable.toLocaleString()} 要素中 ${spec.compliant.toLocaleString()} 要素が適合`
+    : "該当する要素なし";
   heading.append(elt("span", "audit-spec__ratio", ratio));
   head.append(heading);
   head.append(elt("span", "audit-spec__caret", "▸"));
@@ -465,14 +465,14 @@ function renderSpec(spec, onFocus, bcf) {
   const sample = spec.layers.find((l) => l.status !== "pass") ?? spec.layers[0];
   if (sample) {
     const reqWrap = elt("div", "audit-req-list");
-    reqWrap.append(elt("span", "kicker", `Checked on ${sample.title}`));
+    reqWrap.append(elt("span", "kicker", `${sample.title} でチェック`));
     sample.results.forEach((r) => reqWrap.append(renderRequirement(r)));
     detail.append(reqWrap);
   }
 
   if (spec.instructions) {
     const note = elt("p", "audit-spec__note");
-    note.append(elt("strong", null, "Why: "), document.createTextNode(spec.instructions));
+    note.append(elt("strong", null, "理由: "), document.createTextNode(spec.instructions));
     detail.append(note);
   }
 
@@ -497,13 +497,13 @@ function renderSpec(spec, onFocus, bcf) {
       });
     };
 
-    const hi = elt("button", "audit-actions__btn", "◎ Highlight failing in 3D");
-    hi.title = "Fly to and ghost-highlight the failing elements in the model";
-    wire(hi, "Locating…", bcf.onHighlight);
+    const hi = elt("button", "audit-actions__btn", "◎ 不適合を 3D で強調表示");
+    hi.title = "不適合の要素へ移動し、モデル内で強調表示します";
+    wire(hi, "検索中…", bcf.onHighlight);
 
-    const ex = elt("button", "audit-actions__btn", "⭳ Export BCF issue");
-    ex.title = "Export a buildingSMART BCF 2.1 issue (.bcfzip) for this rule";
-    wire(ex, "Building…", bcf.onExport);
+    const ex = elt("button", "audit-actions__btn", "⭳ BCF イシューをエクスポート");
+    ex.title = "このルールの buildingSMART BCF 2.1 イシュー（.bcfzip）をエクスポートします";
+    wire(ex, "作成中…", bcf.onExport);
 
     actions.append(hi, ex);
     detail.append(actions);
@@ -526,22 +526,22 @@ function renderSpec(spec, onFocus, bcf) {
 function renderRunning(container) {
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
   const steps = [
-    ["Reading the 3D design model", "the design team's BIM model"],
-    ["Loading the requirements", "the project's shared rulebook \u2014 an open buildingSMART IDS"],
-    ["Checking every element", "the right information, in the right location"],
-    ["Scoring the results", "pass \u00b7 needs attention \u00b7 fail"]
+    ["3D 設計モデルを読み込み中", "設計チームの BIM モデル"],
+    ["要件を読み込み中", "プロジェクト共通のルールブック（オープンな buildingSMART IDS）"],
+    ["全要素をチェック中", "正しい情報が正しい場所にあるか"],
+    ["結果を採点中", "合格 \u00b7 要確認 \u00b7 不合格"]
   ];
 
   const wrap = elt("div", "audit-running");
   wrap.setAttribute("role", "status");
   wrap.setAttribute("aria-live", "polite");
-  wrap.append(elt("span", "kicker", "Model validation"));
-  wrap.append(elt("h2", "audit-running__title", "Validating the design model"));
+  wrap.append(elt("span", "kicker", "モデル検証"));
+  wrap.append(elt("h2", "audit-running__title", "設計モデルを検証しています"));
   wrap.append(
     elt(
       "p",
       "audit-running__intro",
-      "Automatically checking the building's 3D design against the project's agreed information standard \u2014 confirming every element carries the right data, in the right place, before construction begins."
+      "建物の 3D 設計モデルを、プロジェクトで合意した情報基準と自動で照合しています。着工前に、すべての要素が正しい場所に正しいデータを持っているかを確認します。"
     )
   );
 
@@ -609,13 +609,13 @@ function renderRunning(container) {
 
 function renderSetup({ activeIds, onView, onDownload, onUpload, onRun }) {
   const wrap = elt("div", "audit-setup");
-  wrap.append(elt("span", "kicker", "openBIM validation"));
-  wrap.append(elt("h2", "audit-setup__title", "Audit this model against an IDS"));
+  wrap.append(elt("span", "kicker", "openBIM 検証"));
+  wrap.append(elt("h2", "audit-setup__title", "IDS でこのモデルを監査"));
   wrap.append(
     elt(
       "p",
       "audit-setup__intro",
-      "An IDS (Information Delivery Specification) is buildingSMART's openBIM standard for defining the information a model must contain. Review the specification below, then run the audit to check this model against it."
+      "IDS（Information Delivery Specification、情報納品仕様）は、モデルに含めるべき情報を定義する buildingSMART の openBIM 標準です。下の仕様を確認してから監査を実行し、このモデルを照合してください。"
     )
   );
 
@@ -628,18 +628,18 @@ function renderSetup({ activeIds, onView, onDownload, onUpload, onRun }) {
     elt(
       "span",
       "audit-source__tag",
-      activeIds.isDefault ? "Bundled example · IDS 1.0" : "Uploaded · IDS 1.0"
+      activeIds.isDefault ? "同梱のサンプル · IDS 1.0" : "アップロード済み · IDS 1.0"
     )
   );
   card.append(meta);
   const actions = elt("div", "audit-source__actions");
-  const viewBtn = elt("button", "audit-btn audit-btn--ghost", "View");
+  const viewBtn = elt("button", "audit-btn audit-btn--ghost", "表示");
   viewBtn.type = "button";
-  viewBtn.title = "Open the IDS in a new browser tab";
+  viewBtn.title = "IDS をブラウザーの新しいタブで開きます";
   viewBtn.addEventListener("click", onView);
-  const dlBtn = elt("button", "audit-btn audit-btn--ghost", "Download");
+  const dlBtn = elt("button", "audit-btn audit-btn--ghost", "ダウンロード");
   dlBtn.type = "button";
-  dlBtn.title = "Download the IDS file";
+  dlBtn.title = "IDS ファイルをダウンロードします";
   dlBtn.addEventListener("click", onDownload);
   actions.append(viewBtn, dlBtn);
   card.append(actions);
@@ -654,18 +654,18 @@ function renderSetup({ activeIds, onView, onDownload, onUpload, onRun }) {
   input.addEventListener("change", () => {
     if (input.files && input.files[0]) onUpload(input.files[0]);
   });
-  upload.append(input, elt("span", "audit-upload__btn", "⭱  Upload your own IDS…"));
+  upload.append(input, elt("span", "audit-upload__btn", "⭱  独自の IDS をアップロード…"));
   wrap.append(upload);
 
   const note = elt(
     "p",
     "audit-upload__note",
-    "Optional — supply your project's IDS to audit against your own requirements."
+    "任意: 自分のプロジェクトの IDS を指定すると、独自の要件で監査できます。"
   );
   note.id = "auditUploadNote";
   wrap.append(note);
 
-  const run = elt("button", "audit-btn audit-btn--primary", "Run audit ▸");
+  const run = elt("button", "audit-btn audit-btn--primary", "監査を実行 ▸");
   run.type = "button";
   run.addEventListener("click", onRun);
   wrap.append(run);
@@ -683,15 +683,15 @@ function renderResult(result, container, onFocus, opts = {}) {
 
   const foot = elt("div", "audit-foot");
   const row = elt("div", "audit-foot__actions");
-  const again = elt("button", "audit-btn audit-btn--ghost", "‹ Audit another IDS");
+  const again = elt("button", "audit-btn audit-btn--ghost", "‹ 別の IDS で監査");
   again.type = "button";
   again.addEventListener("click", () => opts.onReset?.());
-  const viewBtn = elt("button", "audit-btn audit-btn--ghost", "View IDS");
+  const viewBtn = elt("button", "audit-btn audit-btn--ghost", "IDS を表示");
   viewBtn.type = "button";
   viewBtn.addEventListener("click", () => opts.onView?.());
   row.append(again, viewBtn);
   if (opts.bcf?.onClear) {
-    const clear = elt("button", "audit-btn audit-btn--ghost", "Clear 3D highlight");
+    const clear = elt("button", "audit-btn audit-btn--ghost", "3D の強調表示を解除");
     clear.type = "button";
     clear.addEventListener("click", () => opts.bcf.onClear());
     row.append(clear);
@@ -701,7 +701,7 @@ function renderResult(result, container, onFocus, opts = {}) {
     elt(
       "p",
       "audit-foot__note",
-      `Audited “${opts.idsName ?? "the IDS"}” live against the published scene-service statistics — element counts per property, per layer.`
+      `「${opts.idsName ?? "IDS"}」を、公開シーン サービスの統計（レイヤー・プロパティごとの要素数）とリアルタイムに照合しました。`
     )
   );
   container.append(foot);
@@ -781,7 +781,7 @@ export function createAudit({ scene, view, layerControl }) {
   reviewCaption.style.display = "none";
   view.ui.add(reviewCaption, "manual");
 
-  function showCaption({ kicker = "3D audit review", why = "", title = "", detail = "", action = "" }) {
+  function showCaption({ kicker = "3D 監査レビュー", why = "", title = "", detail = "", action = "" }) {
     const nodes = [elt("span", "audit-review-caption__kicker", kicker)];
     if (why) nodes.push(elt("strong", "audit-review-caption__why", why));
     if (title) nodes.push(elt("strong", "audit-review-caption__title", title));
@@ -810,8 +810,8 @@ export function createAudit({ scene, view, layerControl }) {
     showCaption({
       title,
       detail: total
-        ? `${compliant.toLocaleString()} of ${total.toLocaleString()} compliant · isolated in 3D`
-        : "isolated in 3D"
+        ? `${total.toLocaleString()} 件中 ${compliant.toLocaleString()} 件が適合 · 3D で分離表示中`
+        : "3D で分離表示中"
     });
   }
 
@@ -972,9 +972,9 @@ export function createAudit({ scene, view, layerControl }) {
       ruleName: specRuleName(spec),
       view,
       description:
-        `IDS specification “${spec.name}”. ` +
-        `${spec.compliant} of ${spec.applicable} applicable elements are compliant; ` +
-        `${elements.length} failing element(s) captured.`
+        `IDS 仕様「${spec.name}」。` +
+        `対象 ${spec.applicable} 要素中 ${spec.compliant} 要素が適合。` +
+        `不適合の要素 ${elements.length} 件を記録しました。`
     });
   }
 
@@ -1021,7 +1021,7 @@ export function createAudit({ scene, view, layerControl }) {
     const idTag = spec.identifier ? `${spec.identifier} · ` : "";
     if (failing.length) {
       let detail =
-        `${failing.length} of ${spec.layers.length} components fail — ` +
+        `${spec.layers.length} コンポーネント中 ${failing.length} 件が不適合 — ` +
         failing
           .map(
             (l) =>
@@ -1030,7 +1030,7 @@ export function createAudit({ scene, view, layerControl }) {
           )
           .join(" · ");
       if (passing.length) {
-        detail += ` · ${passing.map((l) => l.title).join(", ")} compliant (grey)`;
+        detail += ` · ${passing.map((l) => l.title).join(", ")} は適合（グレー）`;
       }
       // Lead with the plain reason the highlighted components are red: the
       // required information they don't carry (plain names, not IFC property paths).
@@ -1042,19 +1042,19 @@ export function createAudit({ scene, view, layerControl }) {
         )
       ];
       showCaption({
-        kicker: "Why this component failed",
+        kicker: "このコンポーネントが不適合の理由",
         why: missing.length
-          ? `Missing: ${missing.join("  ·  ")}`
-          : spec.description || "Required project information is missing on these elements.",
+          ? `不足: ${missing.join("  ·  ")}`
+          : spec.description || "これらの要素に必要なプロジェクト情報がありません。",
         title: `${idTag}${spec.name}`,
         detail,
-        action: "⭳ Send it back to the design team for review — export as a BCF issue"
+        action: "⭳ BCF イシューとしてエクスポートし、設計チームに確認を依頼してください"
       });
     } else {
       showCaption({
-        kicker: "Model audit — compliant",
+        kicker: "モデル監査 — 適合",
         title: `${idTag}${spec.name}`,
-        detail: "All applicable components compliant"
+        detail: "該当するコンポーネントはすべて適合"
       });
     }
   }
@@ -1073,7 +1073,7 @@ export function createAudit({ scene, view, layerControl }) {
     if (activeIds.text == null && activeIds.url) {
       const res = await fetch(activeIds.url);
       if (!res.ok) {
-        throw new Error(`could not load ${activeIds.name} (HTTP ${res.status})`);
+        throw new Error(`${activeIds.name} を読み込めませんでした（HTTP ${res.status}）`);
       }
       activeIds.text = await res.text();
     }
@@ -1118,7 +1118,7 @@ export function createAudit({ scene, view, layerControl }) {
       showSetup();
     } catch (err) {
       if (note) {
-        note.textContent = `That doesn't look like a valid IDS — ${err.message}.`;
+        note.textContent = `有効な IDS ではないようです（${err.message}）。`;
         note.classList.add("is-error");
       }
     }
@@ -1162,10 +1162,10 @@ export function createAudit({ scene, view, layerControl }) {
       body.textContent = "";
       const msg = elt("div", "audit-error");
       msg.append(
-        elt("strong", null, "Could not run the audit."),
+        elt("strong", null, "監査を実行できませんでした。"),
         elt("p", null, err?.message ?? String(err))
       );
-      const back = elt("button", "audit-btn audit-btn--ghost", "‹ Back");
+      const back = elt("button", "audit-btn audit-btn--ghost", "‹ 戻る");
       back.type = "button";
       back.addEventListener("click", showSetup);
       msg.append(back);

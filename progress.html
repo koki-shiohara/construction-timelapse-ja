@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +25,7 @@
       .capture-clean .asst-fab { display: none !important; }
     </style>
 
-    <title>Current Construction Progress · ArcGIS</title>
+    <title>現在の施工状況 · ArcGIS</title>
 
     <!-- ArcGIS dark base theme (we override most of it in styles.css) -->
     <template data-device="supported">
@@ -53,7 +53,7 @@
   </head>
 
   <body data-help="progress">
-    <noscript>Open Construction Timelapse on a tablet or computer with JavaScript enabled.</noscript>
+    <noscript>Construction Timelapse は、JavaScript を有効にしたタブレットまたはパソコンで開いてください。</noscript>
     <template data-device="supported">
     <!-- 3D scene mount point -->
     <div id="viewDiv"></div>
@@ -64,7 +64,7 @@
         <span class="boot__pulse" aria-hidden="true"></span>
         <img class="boot__logo" src="./assets/dev-logo.png" alt="Esri Developers" />
       </div>
-      <div class="boot__text">Loading Construction Progress<span class="boot__dots"></span></div>
+      <div class="boot__text">施工状況を読み込んでいます<span class="boot__dots"></span></div>
     </div>
 
     <!-- ======================= WELCOME MODAL ======================= -->
@@ -72,18 +72,18 @@
     <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
       <div class="welcome__backdrop" data-welcome-close></div>
       <div class="welcome__panel glass" role="document">
-        <span class="welcome__badge">During Construction · As-Built Twin</span>
-        <h1 id="welcomeTitle" class="welcome__title">Simulated Construction Progress</h1>
-        <p class="welcome__made">Made with the <strong>ArcGIS Maps SDK for JavaScript</strong></p>
-        <p class="welcome__desc">Tracking the build against the plan — simulated construction status, 5D cost, and real-time IoT site conditions.</p>
-        <button type="button" class="welcome__btn" data-welcome-close>Enter the digital twin →</button>
+        <span class="welcome__badge">施工中 · 実績ツイン</span>
+        <h1 id="welcomeTitle" class="welcome__title">シミュレーションによる施工状況</h1>
+        <p class="welcome__made"><strong>ArcGIS Maps SDK for JavaScript</strong> で作成</p>
+        <p class="welcome__desc">施工の進捗を計画と比較します。シミュレーションによる施工状況、5D のコスト、リアルタイム IoT による現場の状況を確認できます。</p>
+        <button type="button" class="welcome__btn" data-welcome-close>デジタルツインを開く →</button>
         <img class="welcome__esri" src="./assets/esri-logo.png" alt="Esri" width="140" height="81" />
       </div>
     </div>
 
     <!-- ======================= TOP BAR ======================= -->
     <header class="topbar glass">
-      <a class="brand" href="https://developers.arcgis.com/" target="_blank" rel="noopener noreferrer" title="Develop with ArcGIS — Esri Developers">
+      <a class="brand" href="https://developers.arcgis.com/" target="_blank" rel="noopener noreferrer" title="ArcGIS で開発 — Esri Developers">
         <span class="brand__logo-wrap">
           <img class="brand__logo" src="./assets/dev-logo.png" alt="Esri Developers" width="40" height="40" />
           <span class="brand__glow" aria-hidden="true"></span>
@@ -96,53 +96,53 @@
 
       <div class="topbar__center">
         <!-- Project switch: reopens this page for the other project (project-switch.js) -->
-        <nav class="project-switch" aria-label="Project type">
+        <nav class="project-switch" aria-label="プロジェクトの種類">
           <a class="project-switch__opt" data-project-link="vertical" href="./progress.html">
             <svg class="project-switch__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5.5L12 3l7 2.5V21M3 21h18M10.5 21v-3h3v3"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 11.5h.01M12 11.5h.01M15 11.5h.01M9 15h.01M12 15h.01M15 15h.01"/></svg>
             <span class="project-switch__text">
-              <span class="project-switch__kind">Vertical</span>
+              <span class="project-switch__kind">建築</span>
               <span class="project-switch__name">Meridian Tower</span>
             </span>
           </a>
           <a class="project-switch__opt" data-project-link="linear" href="./progress.html?project=linear">
             <svg class="project-switch__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5h20M2 12h20M6 12v8M12 12v8M18 12v8M4 20h4M10 20h4M16 20h4"/></svg>
             <span class="project-switch__text">
-              <span class="project-switch__kind">Linear</span>
+              <span class="project-switch__kind">線状インフラ</span>
               <span class="project-switch__name">Marina Bay East</span>
             </span>
           </a>
         </nav>
 
-        <nav class="topbar__nav" aria-label="View">
-          <a class="tab-link tab-link--back" data-page-link="./index.html" href="./index.html" title="Return to the planned-sequencing timelapse">
+        <nav class="topbar__nav" aria-label="ビュー">
+          <a class="tab-link tab-link--back" data-page-link="./index.html" href="./index.html" title="施工計画シーケンスのタイムラプスに戻ります">
             <span class="tab-link__icon">←</span>
-            <span class="tab-link__label">Back to Planned Sequencing</span>
+            <span class="tab-link__label">施工計画シーケンスに戻る</span>
           </a>
         </nav>
       </div>
 
       <div class="topbar__status">
-        <span id="liveLabel">Simulated Construction Progress</span>
+        <span id="liveLabel">シミュレーションによる施工状況</span>
       </div>
     </header>
 
     <!-- ======================= LEFT PROGRESS PANEL ======================= -->
     <aside class="dashboard dashboard--progress glass">
       <!-- 4D / 5D view switch -->
-      <div class="dash-toggle" role="tablist" aria-label="Dashboard view">
+      <div class="dash-toggle" role="tablist" aria-label="ダッシュボードの表示">
         <button id="viewSchedule" class="dash-toggle__btn is-active" type="button" role="tab" aria-controls="scheduleView" aria-selected="true">
-          Schedule <span class="dash-toggle__d">4D</span>
+          スケジュール <span class="dash-toggle__d">4D</span>
         </button>
         <button id="viewFinancial" class="dash-toggle__btn" type="button" role="tab" aria-controls="financialView" aria-selected="false">
-          Financials <span class="dash-toggle__d">5D</span>
+          財務 <span class="dash-toggle__d">5D</span>
         </button>
-        <button id="viewSitePhotos" class="dash-toggle__btn linear-only" type="button" role="tab" aria-controls="sitePhotosView" aria-selected="false">Site photos</button>
+        <button id="viewSitePhotos" class="dash-toggle__btn linear-only" type="button" role="tab" aria-controls="sitePhotosView" aria-selected="false">現場写真</button>
       </div>
 
       <!-- ---------- Schedule (4D) view ---------- -->
       <div id="scheduleView" class="dash-view" role="tabpanel" aria-labelledby="viewSchedule">
         <div class="dashboard__head dashboard__head--stack">
-          <span class="dashboard__sub" id="progSub">Simulated status</span>
+          <span class="dashboard__sub" id="progSub">シミュレーションによる状況</span>
         </div>
 
         <!-- Scheduled target ring + effective (schedule-adjusted) progress -->
@@ -154,11 +154,11 @@
             </svg>
             <div class="ring__label">
               <span id="progPlannedPct">60%</span>
-              <small>Scheduled</small>
+              <small>計画</small>
             </div>
           </div>
           <div class="ring-card__meta">
-            <span class="kicker">Effective Progress</span>
+            <span class="kicker">実質的な進捗</span>
             <strong id="progEffective">—</strong>
           </div>
         </section>
@@ -166,15 +166,15 @@
         <!-- Schedule-slippage metrics -->
         <section class="metrics">
           <div class="metric">
-            <span class="kicker">Behind</span>
+            <span class="kicker">遅れ</span>
             <strong id="progBehindPct" class="is-behind">—</strong>
           </div>
           <div class="metric">
-            <span class="kicker">Overdue</span>
+            <span class="kicker">期限超過</span>
             <strong id="progOverdue">—</strong>
           </div>
           <div class="metric">
-            <span class="kicker">Total</span>
+            <span class="kicker">合計</span>
             <strong id="progTotal">—</strong>
           </div>
         </section>
@@ -182,7 +182,7 @@
         <!-- Real construction-status breakdown (CStatus) -->
         <section class="layers">
           <div class="layers__head">
-            <span class="kicker">Status Breakdown</span>
+            <span class="kicker">状況の内訳</span>
             <span class="kicker" id="progInstalledPct">—</span>
           </div>
           <ul id="progBreakdown" class="status-list"></ul>
@@ -191,8 +191,8 @@
         <!-- Isolate & filter by building layer -->
         <section class="layers">
           <div class="layers__head">
-            <span class="kicker">Filter by Layer</span>
-            <button id="progResetLayers" class="btn-reset" type="button" title="Show all layers">Reset</button>
+            <span class="kicker">レイヤーで絞り込む</span>
+            <button id="progResetLayers" class="btn-reset" type="button" title="すべてのレイヤーを表示">リセット</button>
           </div>
           <ul id="progLayerList" class="layer-list"></ul>
         </section>
@@ -201,8 +201,8 @@
       <!-- ---------- Financials (5D) view ---------- -->
       <div id="financialView" class="dash-view is-inactive" role="tabpanel" aria-labelledby="viewFinancial">
         <div class="dashboard__head dashboard__head--stack">
-          <h2>Financial Progress <span class="fin-badge">5D</span></h2>
-          <span class="dashboard__sub is-behind" id="finSub">— delay penalty</span>
+          <h2>財務の進捗 <span class="fin-badge">5D</span></h2>
+          <span class="dashboard__sub is-behind" id="finSub">— 遅延損害金</span>
         </div>
 
         <!-- Budget expended vs effective schedule progress -->
@@ -215,22 +215,22 @@
             </svg>
             <div class="ring__label">
               <span id="finExpendedPct">60.5%</span>
-              <small>Budget Expended</small>
+              <small>予算消化率</small>
             </div>
           </div>
           <ul class="fin-lines">
             <li>
-              <span class="kicker">Contract Value</span>
+              <span class="kicker">契約金額</span>
               <strong id="finContract">$145,000,000</strong>
             </li>
             <li>
-              <span class="kicker">Cost to Date</span>
+              <span class="kicker">累計コスト</span>
               <strong id="finCostToDate">$87,725,000</strong>
             </li>
             <li>
-              <span class="kicker">Est. at Completion</span>
+              <span class="kicker">完成時総コスト見込み</span>
               <strong id="finEac" class="is-over">$147,200,000</strong>
-              <em class="fin-note" id="finEacNote">▲ $2.2M over budget</em>
+              <em class="fin-note" id="finEacNote">▲ 予算超過 $2.2M</em>
             </li>
           </ul>
         </section>
@@ -238,27 +238,27 @@
         <!-- EVM health check -->
         <section class="metrics metrics--evm">
           <div class="metric">
-            <span class="kicker">CPI · Cost</span>
+            <span class="kicker">CPI · コスト</span>
             <strong id="finCpi" class="is-over">0.89</strong>
-            <span class="metric__sub" id="finCpiSub">Earning $0.89 per $1 spent</span>
+            <span class="metric__sub" id="finCpiSub">$1 の支出あたり $0.89 の出来高</span>
           </div>
           <div class="metric">
-            <span class="kicker">SPI · Schedule</span>
+            <span class="kicker">SPI · スケジュール</span>
             <strong id="finSpi" class="is-warn">0.90</strong>
-            <span class="metric__sub" id="finSpiSub">54% effective vs 60% planned</span>
+            <span class="metric__sub" id="finSpiSub">計画 60% に対し実質 54%</span>
           </div>
         </section>
 
         <!-- Current billing draw -->
         <section class="fin-section">
           <div class="layers__head">
-            <span class="kicker">Current Draw · <span id="finDrawPeriod">April 2026</span></span>
+            <span class="kicker">今回の請求 · <span id="finDrawPeriod">2026年4月</span></span>
           </div>
           <ul class="fin-bill">
-            <li><span>Work Completed</span><strong id="finWork">$4,500,000</strong></li>
-            <li><span id="finMaterialsLabel">Materials Stored</span><strong id="finMaterials">$1,200,000</strong></li>
-            <li><span id="finRetainageLabel">Less Retainage (5%)</span><strong id="finRetainage" class="is-muted">-$285,000</strong></li>
-            <li class="fin-bill__total"><span>Net Payment Due</span><strong id="finNet">$5,415,000</strong></li>
+            <li><span>完了工事</span><strong id="finWork">$4,500,000</strong></li>
+            <li><span id="finMaterialsLabel">保管資材</span><strong id="finMaterials">$1,200,000</strong></li>
+            <li><span id="finRetainageLabel">保留金控除（5%）</span><strong id="finRetainage" class="is-muted">-$285,000</strong></li>
+            <li class="fin-bill__total"><span>今回の支払請求額</span><strong id="finNet">$5,415,000</strong></li>
           </ul>
           <button id="finBilling" class="fin-btn" type="button">
             <svg class="fin-btn__icon fin-btn__icon--file" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
@@ -277,43 +277,43 @@
               <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                 d="M22 4 12 14.01l-3-3" />
             </svg>
-            <span class="fin-btn__label">Generate AIA Billing Report</span>
+            <span class="fin-btn__label">AIA 請求レポートを作成</span>
           </button>
         </section>
 
         <!-- Risk & variance -->
         <section class="fin-section">
-          <div class="layers__head"><span class="kicker">Risk &amp; Variance</span></div>
-          <div class="fin-risk" id="finRisks" role="group" aria-label="Isolate financial risk on the 3D map">
+          <div class="layers__head"><span class="kicker">リスクと差異</span></div>
+          <div class="fin-risk" id="finRisks" role="group" aria-label="財務リスクを 3D マップで分離表示">
             <button class="fin-risk__card vertical-only" type="button" data-risk="environmental" aria-pressed="false">
               <span class="fin-risk__dot" style="--dot:#a78bfa"></span>
               <span class="fin-risk__body">
-                <span class="fin-risk__label">Environmental Sensor Risk</span>
-                <span class="fin-risk__sub" id="finEnvSub">Wind, heat &amp; air-quality holds flagged by site sensors</span>
+                <span class="fin-risk__label">環境センサーによるリスク</span>
+                <span class="fin-risk__sub" id="finEnvSub">現場センサーが検知した強風・高温・大気質による中断</span>
               </span>
               <strong class="fin-risk__val is-violet" id="finEnv">$100,500</strong>
             </button>
             <button class="fin-risk__card" type="button" data-risk="schedule" aria-pressed="false">
               <span class="fin-risk__dot" style="--dot:#fb7185"></span>
               <span class="fin-risk__body">
-                <span class="fin-risk__label">Schedule Delay Impact</span>
-                <span class="fin-risk__sub" id="finDelaySub">Penalty for 14 days behind schedule</span>
+                <span class="fin-risk__label">スケジュール遅延の影響</span>
+                <span class="fin-risk__sub" id="finDelaySub">14 日の遅れに対する損害金</span>
               </span>
               <strong class="fin-risk__val is-over" id="finDelay">$140,000</strong>
             </button>
             <button class="fin-risk__card" type="button" data-risk="delayed" aria-pressed="false">
               <span class="fin-risk__dot" style="--dot:#facc15"></span>
               <span class="fin-risk__body">
-                <span class="fin-risk__label">Delayed Components Cost</span>
-                <span class="fin-risk__sub" id="finCompSub">Value of 238 overdue components on map</span>
+                <span class="fin-risk__label">遅延しているコンポーネントのコスト</span>
+                <span class="fin-risk__sub" id="finCompSub">地図上の期限超過 238 件の金額</span>
               </span>
               <strong class="fin-risk__val is-warn" id="finComp">$850,000</strong>
             </button>
             <button class="fin-risk__card" type="button" data-risk="pending" aria-pressed="false">
               <span class="fin-risk__dot" style="--dot:#38e2ea"></span>
               <span class="fin-risk__body">
-                <span class="fin-risk__label">Pending Change Orders</span>
-                <span class="fin-risk__sub">Awaiting owner approval</span>
+                <span class="fin-risk__label">承認待ちの変更指示</span>
+                <span class="fin-risk__sub">発注者の承認待ち</span>
               </span>
               <strong class="fin-risk__val is-cyan" id="finChange">$425,000</strong>
             </button>
@@ -321,16 +321,16 @@
           <p class="fin-risk__banner" id="finRiskBanner" role="status" hidden></p>
         </section>
 
-        <p class="fin-disclaimer">Illustrative figures — not actual project financials.</p>
+        <p class="fin-disclaimer">数値は例示です。実際のプロジェクトの財務データではありません。</p>
       </div>
 
       <section id="sitePhotosView" class="dash-view is-inactive linear-only" role="tabpanel" aria-labelledby="viewSitePhotos">
-        <dialog id="sitePhotoStage" open aria-label="Site photo viewer">
+        <dialog id="sitePhotoStage" open aria-label="現場写真ビューアー">
           <div class="site-photos__toolbar">
-            <label for="sitePhotoSelect" class="kicker">West work front · Camera view</label>
-            <button type="button" id="sitePhotoExpand" class="btn-reset" aria-expanded="false" aria-controls="sitePhotoStage" disabled>Expand photos</button>
+            <label for="sitePhotoSelect" class="kicker">西工区 · カメラ ビュー</label>
+            <button type="button" id="sitePhotoExpand" class="btn-reset" aria-expanded="false" aria-controls="sitePhotoStage" disabled>写真を拡大</button>
           </div>
-          <select id="sitePhotoSelect" disabled aria-label="Choose a site photo"></select>
+          <select id="sitePhotoSelect" disabled aria-label="現場写真を選択"></select>
           <div class="site-photo-frame">
             <div id="sitePhotoViewer" class="calcite-mode-dark"></div>
             <div id="sitePhotoDetections" hidden>
@@ -339,53 +339,53 @@
             </div>
           </div>
           <div class="site-photos__nav">
-            <button type="button" class="btn-reset" id="sitePhotoPrev" aria-label="Previous photo" disabled>← Prev</button>
+            <button type="button" class="btn-reset" id="sitePhotoPrev" aria-label="前の写真" disabled>← 前へ</button>
             <span id="sitePhotoBearing"></span>
-            <button type="button" class="btn-reset" id="sitePhotoNext" aria-label="Next photo" disabled>Next →</button>
+            <button type="button" class="btn-reset" id="sitePhotoNext" aria-label="次の写真" disabled>次へ →</button>
           </div>
           <div class="site-photos__notes">
             <p id="sitePhotoStatus" role="status"></p>
-            <button type="button" id="sitePhotoRetry" class="btn-reset" hidden>Retry photos</button>
+            <button type="button" id="sitePhotoRetry" class="btn-reset" hidden>写真を再読み込み</button>
             <details id="sitePhotoAnalysis" class="site-analysis">
-              <summary>AI photo analysis</summary>
+              <summary>AI による写真の分析</summary>
               <p id="siteAnalysisCaption" role="status"></p>
-              <button type="button" id="siteAnalysisToggle" class="btn-reset" aria-controls="sitePhotoDetections" aria-pressed="false" hidden>Show construction boxes</button>
+              <button type="button" id="siteAnalysisToggle" class="btn-reset" aria-controls="sitePhotoDetections" aria-pressed="false" hidden>施工物の検出枠を表示</button>
               <p id="siteAnalysisLabels" hidden></p>
               <details id="siteAnalysisDraft" hidden>
-                <summary>Unedited model caption</summary>
+                <summary>モデルが生成した未編集のキャプション</summary>
                 <p></p>
               </details>
-              <p class="site-analysis__source">SmolVLM description · Grounding DINO construction boxes. Verify against the photo.</p>
+              <p class="site-analysis__source">説明文は SmolVLM、検出枠は Grounding DINO によるものです。写真と照らして確認してください。</p>
             </details>
-            <p class="site-photos__shortcuts">← / → to browse · Esc to collapse</p>
+            <p class="site-photos__shortcuts">← / → で切り替え · Esc で縮小</p>
           </div>
         </dialog>
       </section>
     </aside>
 
     <!-- ============ LAYER VISIBILITY (flyout from the widget stack) ============ -->
-    <aside id="layersPanel" class="layers-panel glass" aria-label="Layer visibility" aria-hidden="true">
+    <aside id="layersPanel" class="layers-panel glass" aria-label="レイヤーの表示" aria-hidden="true">
       <div class="layers-panel__head">
-        <span class="kicker">Layers</span>
-        <button id="layersClose" class="panel-collapse" type="button" aria-label="Close layers">✕</button>
+        <span class="kicker">レイヤー</span>
+        <button id="layersClose" class="panel-collapse" type="button" aria-label="レイヤーを閉じる">✕</button>
       </div>
       <ul id="visibilityList" class="toggle-list"></ul>
     </aside>
 
     <!-- ================== REAL-TIME IoT FEEDS (ArcGIS Velocity) ================== -->
-    <aside id="sensorPanel" class="sensor-panel glass vertical-only" aria-label="Real-time IoT feeds">
-      <div class="sensor-panel__head" id="sensorHead" title="Drag to move">
+    <aside id="sensorPanel" class="sensor-panel glass vertical-only" aria-label="リアルタイム IoT フィード">
+      <div class="sensor-panel__head" id="sensorHead" title="ドラッグして移動">
         <div class="sensor-panel__id">
           <span class="sensor-live" aria-hidden="true"></span>
-          <span class="kicker">Real-Time IoT Feeds</span>
+          <span class="kicker">リアルタイム IoT フィード</span>
         </div>
         <div class="sensor-panel__btns">
-          <button id="sensorExpand" class="panel-collapse" type="button" aria-label="Open detailed panel" title="Open detailed panel">⤢</button>
-          <button id="sensorCollapse" class="panel-collapse" type="button" aria-label="Collapse sensor panel">–</button>
+          <button id="sensorExpand" class="panel-collapse" type="button" aria-label="詳細パネルを開く" title="詳細パネルを開く">⤢</button>
+          <button id="sensorCollapse" class="panel-collapse" type="button" aria-label="センサー パネルを折りたたむ">–</button>
         </div>
       </div>
       <div class="sensor-panel__meta">
-        <span id="sensorLoc">Zürich, CH</span>
+        <span id="sensorLoc">チューリッヒ（スイス）</span>
         <span id="sensorClock">—</span>
       </div>
       <div class="sensor-activity">
@@ -393,44 +393,44 @@
           <span class="sensor-activity__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5.5 18v-1.2a6.5 6.5 0 0 1 13 0V18M9 6.2V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1.2"/></svg>
           </span>
-          <span class="sensor-activity__val"><strong id="snWorkers">—</strong><small>workers</small></span>
+          <span class="sensor-activity__val"><strong id="snWorkers">—</strong><small>作業員</small></span>
         </div>
         <div class="sensor-activity__stat">
           <span class="sensor-activity__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg>
           </span>
-          <span class="sensor-activity__val"><strong id="snVehicles">—</strong><small>vehicles</small></span>
+          <span class="sensor-activity__val"><strong id="snVehicles">—</strong><small>車両</small></span>
         </div>
       </div>
       <ul class="sensor-list">
         <li class="sensor-row">
-          <span class="sensor-row__label">Temperature</span>
+          <span class="sensor-row__label">気温</span>
           <span class="sensor-row__read"><strong id="snTemp">—</strong><small>°C</small></span>
           <span class="sensor-row__dot" id="dotTemp"></span>
         </li>
         <li class="sensor-row">
-          <span class="sensor-row__label">Humidity</span>
+          <span class="sensor-row__label">湿度</span>
           <span class="sensor-row__read"><strong id="snHum">—</strong><small>%</small></span>
           <span class="sensor-row__dot" id="dotHum"></span>
         </li>
         <li class="sensor-row">
-          <span class="sensor-row__label">Wind <span class="sensor-row__q">10-min avg · crane top</span></span>
+          <span class="sensor-row__label">風速 <span class="sensor-row__q">10 分平均 · クレーン頂部</span></span>
           <span class="sensor-row__read"><strong id="snWind">—</strong><small>m/s</small></span>
           <span class="sensor-row__dot" id="dotWind"></span>
         </li>
         <li class="sensor-row">
-          <span class="sensor-row__label">Air Quality</span>
+          <span class="sensor-row__label">大気質</span>
           <span class="sensor-row__read"><strong id="snAqi">—</strong><small id="snAqiCat">AQI</small></span>
           <span class="sensor-row__dot" id="dotAqi"></span>
         </li>
         <li class="sensor-row">
-          <span class="sensor-row__label">Dust <span class="sensor-row__q">PM10</span></span>
+          <span class="sensor-row__label">粉じん <span class="sensor-row__q">PM10</span></span>
           <span class="sensor-row__read"><strong id="snDust">—</strong><small>µg/m³</small></span>
           <span class="sensor-row__dot" id="dotDust"></span>
         </li>
         <li class="sensor-row sensor-row--gas">
           <div class="sensor-gas__head">
-            <span class="sensor-row__label">Harmful Gases</span>
+            <span class="sensor-row__label">有害ガス</span>
             <span class="sensor-gas__watch" id="snGasWatch"></span>
             <span class="sensor-row__dot" id="dotGas"></span>
           </div>
@@ -444,7 +444,7 @@
           </div>
         </li>
         <li class="sensor-row">
-          <span class="sensor-row__label">Noise</span>
+          <span class="sensor-row__label">騒音</span>
           <span class="sensor-row__read"><strong id="snNoise">—</strong><small>dBA</small></span>
           <span class="sensor-row__dot" id="dotNoise"></span>
         </li>
@@ -452,7 +452,7 @@
       <div class="sensor-summary" id="sensorSummary">
         <span class="sensor-summary__dot" id="summaryDot" aria-hidden="true"></span>
         <p class="sensor-summary__text">
-          <strong id="summaryHead">Assessing conditions…</strong>
+          <strong id="summaryHead">状況を評価しています…</strong>
           <span id="summaryDetail"></span>
         </p>
       </div>
@@ -461,35 +461,35 @@
         <div class="loc-controls__row">
           <button class="loc-toggle" type="button" data-loc-toggle aria-pressed="false">
             <svg class="loc-toggle__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.16 7-11a7 7 0 1 0-14 0c0 4.84 7 11 7 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
-            <span class="loc-toggle__txt">Show Sensor Locations</span>
+            <span class="loc-toggle__txt">センサーの位置を表示</span>
           </button>
         </div>
-        <div class="loc-chips" role="group" aria-label="Filter sensor types">
-          <button class="loc-chip loc-chip--all" type="button" data-type="all" aria-pressed="true">All</button>
-          <button class="loc-chip" type="button" data-type="noise" aria-pressed="false">Noise</button>
-          <button class="loc-chip" type="button" data-type="dust" aria-pressed="false">Dust</button>
-          <button class="loc-chip" type="button" data-type="gas" aria-pressed="false">Gas</button>
-          <button class="loc-chip" type="button" data-type="wind" aria-pressed="false">Wind</button>
+        <div class="loc-chips" role="group" aria-label="センサーの種類で絞り込む">
+          <button class="loc-chip loc-chip--all" type="button" data-type="all" aria-pressed="true">すべて</button>
+          <button class="loc-chip" type="button" data-type="noise" aria-pressed="false">騒音</button>
+          <button class="loc-chip" type="button" data-type="dust" aria-pressed="false">粉じん</button>
+          <button class="loc-chip" type="button" data-type="gas" aria-pressed="false">ガス</button>
+          <button class="loc-chip" type="button" data-type="wind" aria-pressed="false">風</button>
         </div>
       </div>
       <button class="sensor-help-button" type="button" data-sensor-help aria-haspopup="dialog" aria-controls="help-sensors">
-        <span aria-hidden="true">?</span> Help
+        <span aria-hidden="true">?</span> ヘルプ
       </button>
     </aside>
 
     <!-- ============ REAL-TIME IoT FEEDS — DETAIL PANEL ============ -->
-    <aside id="sensorDetailPanel" class="sensor-detail-panel glass vertical-only" aria-label="Detailed IoT feed readings" aria-hidden="true">
-      <div class="sensor-panel__head" id="sensorDetailHead" title="Drag to move">
+    <aside id="sensorDetailPanel" class="sensor-detail-panel glass vertical-only" aria-label="IoT フィードの詳細な測定値" aria-hidden="true">
+      <div class="sensor-panel__head" id="sensorDetailHead" title="ドラッグして移動">
         <div class="sensor-panel__id">
           <span class="sensor-live" aria-hidden="true"></span>
-          <span class="kicker">Real-Time IoT Feeds · Overview</span>
+          <span class="kicker">リアルタイム IoT フィード · 概要</span>
         </div>
         <div class="sensor-panel__btns">
-          <button id="sensorDetailClose" class="panel-collapse" type="button" aria-label="Back to summary" title="Back to summary">⤡</button>
+          <button id="sensorDetailClose" class="panel-collapse" type="button" aria-label="要約表示に戻る" title="要約表示に戻る">⤡</button>
         </div>
       </div>
       <div class="sensor-panel__meta">
-        <span id="sensorLocDetail">Zürich, CH</span>
+        <span id="sensorLocDetail">チューリッヒ（スイス）</span>
         <span id="sensorClockDetail">—</span>
       </div>
 
@@ -497,7 +497,7 @@
       <div class="sensor-summary" id="dpStatus">
         <span class="sensor-summary__dot" id="dpStatusDot" aria-hidden="true"></span>
         <p class="sensor-summary__text">
-          <strong id="dpStatusHead">Assessing conditions…</strong>
+          <strong id="dpStatusHead">状況を評価しています…</strong>
           <span id="dpStatusText"></span>
         </p>
       </div>
@@ -508,18 +508,18 @@
           <span class="sensor-activity__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5.5 18v-1.2a6.5 6.5 0 0 1 13 0V18M9 6.2V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1.2"/></svg>
           </span>
-          <span class="sensor-activity__val"><strong id="dpWorkers">—</strong><small>workers</small></span>
+          <span class="sensor-activity__val"><strong id="dpWorkers">—</strong><small>作業員</small></span>
         </div>
         <div class="sensor-activity__stat">
           <span class="sensor-activity__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg>
           </span>
-          <span class="sensor-activity__val"><strong id="dpVehicles">—</strong><small>vehicles</small></span>
+          <span class="sensor-activity__val"><strong id="dpVehicles">—</strong><small>車両</small></span>
         </div>
       </div>
 
       <!-- Headline conditions — big, scannable tiles. -->
-      <span class="dp-label">Site conditions</span>
+      <span class="dp-label">現場の状況</span>
       <div class="metric-grid">
         <div class="metric-tile">
           <span class="metric-tile__icon" aria-hidden="true">
@@ -527,7 +527,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpTemp">—</strong><small>°C</small></span>
-            <span class="metric-tile__label">Temperature</span>
+            <span class="metric-tile__label">気温</span>
           </div>
           <span class="metric-tile__dot" id="dotDpTemp"></span>
         </div>
@@ -537,7 +537,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpHum">—</strong><small>%</small></span>
-            <span class="metric-tile__label">Humidity</span>
+            <span class="metric-tile__label">湿度</span>
           </div>
           <span class="metric-tile__dot" id="dotDpHum"></span>
         </div>
@@ -547,7 +547,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpWind">—</strong><small>m/s</small></span>
-            <span class="metric-tile__label">Wind · crane top</span>
+            <span class="metric-tile__label">風速 · クレーン頂部</span>
           </div>
           <span class="metric-tile__dot" id="dotDpWind"></span>
         </div>
@@ -557,7 +557,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpAqi">—</strong><small id="dpAqiCat">AQI</small></span>
-            <span class="metric-tile__label">Air Quality</span>
+            <span class="metric-tile__label">大気質</span>
           </div>
           <span class="metric-tile__dot" id="dotDpAqi"></span>
         </div>
@@ -567,7 +567,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpDust">—</strong><small>µg/m³</small></span>
-            <span class="metric-tile__label">Dust · PM10</span>
+            <span class="metric-tile__label">粉じん · PM10</span>
           </div>
           <span class="metric-tile__dot" id="dotDpDust"></span>
         </div>
@@ -577,7 +577,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpNoise">—</strong><small>dBA</small></span>
-            <span class="metric-tile__label">Noise</span>
+            <span class="metric-tile__label">騒音</span>
           </div>
           <span class="metric-tile__dot" id="dotDpNoise"></span>
         </div>
@@ -587,7 +587,7 @@
           </span>
           <div class="metric-tile__text">
             <span class="metric-tile__top"><strong id="dpGasCat">—</strong></span>
-            <span class="metric-tile__label" id="dpGasList">Harmful gases · CO · CO₂ · NO₂ · O₃ · VOC · CH₄</span>
+            <span class="metric-tile__label" id="dpGasList">有害ガス · CO · CO₂ · NO₂ · O₃ · VOC · CH₄</span>
           </div>
           <span class="metric-tile__dot" id="dotDpGas"></span>
         </div>
@@ -598,97 +598,97 @@
         <div class="loc-controls__row">
           <button class="loc-toggle" type="button" data-loc-toggle aria-pressed="false">
             <svg class="loc-toggle__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.16 7-11a7 7 0 1 0-14 0c0 4.84 7 11 7 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
-            <span class="loc-toggle__txt">Show Sensor Locations</span>
+            <span class="loc-toggle__txt">センサーの位置を表示</span>
           </button>
         </div>
-        <div class="loc-chips" role="group" aria-label="Filter sensor types">
-          <button class="loc-chip loc-chip--all" type="button" data-type="all" aria-pressed="true">All</button>
-          <button class="loc-chip" type="button" data-type="noise" aria-pressed="false">Noise</button>
-          <button class="loc-chip" type="button" data-type="dust" aria-pressed="false">Dust</button>
-          <button class="loc-chip" type="button" data-type="gas" aria-pressed="false">Gas</button>
-          <button class="loc-chip" type="button" data-type="wind" aria-pressed="false">Wind</button>
+        <div class="loc-chips" role="group" aria-label="センサーの種類で絞り込む">
+          <button class="loc-chip loc-chip--all" type="button" data-type="all" aria-pressed="true">すべて</button>
+          <button class="loc-chip" type="button" data-type="noise" aria-pressed="false">騒音</button>
+          <button class="loc-chip" type="button" data-type="dust" aria-pressed="false">粉じん</button>
+          <button class="loc-chip" type="button" data-type="gas" aria-pressed="false">ガス</button>
+          <button class="loc-chip" type="button" data-type="wind" aria-pressed="false">風</button>
         </div>
       </div>
 
       <!-- Full per-sensor breakdown. -->
-      <span class="dp-label">Per-sensor detail</span>
+      <span class="dp-label">センサーごとの詳細</span>
       <div class="sensor-detail" id="sensorDetail">
         <div class="sensor-detail__sources" id="sensorSources" hidden></div>
         <div class="sensor-detail__group">
-          <span class="sensor-detail__title">Wind <small>tower crane · WIND-01</small></span>
+          <span class="sensor-detail__title">風速 <small>タワークレーン · WIND-01</small></span>
           <ul class="sensor-mini" id="windDetail"></ul>
         </div>
         <div class="sensor-detail__group">
-          <span class="sensor-detail__title">Noise <small>LAeq · boundary &amp; receptors</small></span>
+          <span class="sensor-detail__title">騒音 <small>LAeq · 敷地境界と受音点</small></span>
           <ul class="sensor-mini" id="noiseDetail"></ul>
         </div>
         <div class="sensor-detail__group">
-          <span class="sensor-detail__title">Dust <small>PM10 · site boundary</small></span>
+          <span class="sensor-detail__title">粉じん <small>PM10 · 敷地境界</small></span>
           <ul class="sensor-mini" id="dustDetail"></ul>
         </div>
         <div class="sensor-detail__group">
-          <span class="sensor-detail__title">Harmful gases <small>multi-gas cabinet · GAS-01</small></span>
+          <span class="sensor-detail__title">有害ガス <small>マルチガス検知器 · GAS-01</small></span>
           <ul class="sensor-mini" id="gasDetail"></ul>
         </div>
         <p class="sensor-detail__foot">
-          Wind, noise, dust &amp; gas stream live from <strong>ArcGIS Velocity</strong>. Temperature,
-          humidity &amp; air-quality index from <strong>Open-Meteo</strong>. Worker &amp; vehicle counts are modelled.
+          風速・騒音・粉じん・ガスは <strong>ArcGIS Velocity</strong> からリアルタイムに配信しています。気温・湿度・
+          大気質指数は <strong>Open-Meteo</strong> から取得しています。作業員数と車両数はモデルによる推定値です。
         </p>
       </div>
       <button class="sensor-help-button" type="button" data-sensor-help aria-haspopup="dialog" aria-controls="help-sensors">
-        <span aria-hidden="true">?</span> Help
+        <span aria-hidden="true">?</span> ヘルプ
       </button>
     </aside>
 
     <!-- ======================= CUSTOM RIGHT CONTROLS ======================= -->
     <div class="nav-stack glass">
-      <button class="nav-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
-      <button class="nav-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">–</button>
-      <button class="nav-btn" id="resetView" title="Reset view" aria-label="Reset view">⟳</button>
-      <button class="nav-btn" id="layersBtn" title="Layers" aria-label="Toggle layer visibility" aria-pressed="false">▤</button>
-      <button class="nav-btn" id="sliceBtn" title="Slice through the model" aria-label="Slice tool" aria-pressed="false">◫</button>
-      <button class="nav-btn" id="explodeBtn" title="Exploded view: lift the floors apart" aria-label="Exploded view" aria-pressed="false">⇕</button>
-      <button class="nav-btn linear-only" id="basemapBtn" title="Photorealistic 3D basemap (Google, ArcGIS sign-in required)" aria-label="Photorealistic 3D basemap" aria-pressed="false">
+      <button class="nav-btn" id="zoomIn" title="拡大" aria-label="拡大">+</button>
+      <button class="nav-btn" id="zoomOut" title="縮小" aria-label="縮小">–</button>
+      <button class="nav-btn" id="resetView" title="ビューをリセット" aria-label="ビューをリセット">⟳</button>
+      <button class="nav-btn" id="layersBtn" title="レイヤー" aria-label="レイヤーの表示を切り替え" aria-pressed="false">▤</button>
+      <button class="nav-btn" id="sliceBtn" title="モデルをスライス" aria-label="スライス ツール" aria-pressed="false">◫</button>
+      <button class="nav-btn" id="explodeBtn" title="分解表示: フロアを離して表示" aria-label="分解表示" aria-pressed="false">⇕</button>
+      <button class="nav-btn linear-only" id="basemapBtn" title="フォトリアリスティック 3D ベースマップ（Google、ArcGIS へのサインインが必要）" aria-label="フォトリアリスティック 3D ベースマップ" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M3.5 18l5.5-5.5 4 4 2.5-2.5 5 5"/></svg>
       </button>
     </div>
 
     <!-- ======================= SLICE TOOL PANEL ======================= -->
-    <aside id="slicePanel" class="slice-panel glass" aria-label="Slice tool" aria-hidden="true">
+    <aside id="slicePanel" class="slice-panel glass" aria-label="スライス ツール" aria-hidden="true">
       <div class="slice-panel__head">
-        <span class="kicker">Slice Tool</span>
-        <button id="sliceClose" class="panel-collapse" type="button" aria-label="Close slice tool">✕</button>
+        <span class="kicker">スライス ツール</span>
+        <button id="sliceClose" class="panel-collapse" type="button" aria-label="スライス ツールを閉じる">✕</button>
       </div>
-      <p class="slice-panel__hint">Click the model to drop a cut plane, then drag or tilt its handles to slice through the <span data-noun>building</span>.</p>
+      <p class="slice-panel__hint">モデルをクリックして切断面を配置し、ハンドルをドラッグまたは傾けて<span data-noun>建物</span>をスライスします。</p>
       <div id="sliceContainer" class="slice-panel__widget"></div>
     </aside>
 
     <!-- ======================= BOTTOM SPIN CONTROL ======================= -->
     <footer class="spin-dock vertical-only">
-      <button class="cine-btn" id="spinBtn" type="button" title="Orbit the building" data-title-noun="Orbit the {noun}">
+      <button class="cine-btn" id="spinBtn" type="button" title="建物の周囲を回転" data-title-noun="{noun}の周囲を回転">
         <span class="cine-btn__icon" id="spinIcon">⟳</span>
-        <span class="cine-btn__label" id="spinLabel">Spin</span>
+        <span class="cine-btn__label" id="spinLabel">回転</span>
       </button>
     </footer>
 
     <!-- ======================= CUSTOM HIT-TEST TOOLTIP ======================= -->
     <div id="tooltip" class="tooltip glass" role="dialog" aria-hidden="true">
-      <span class="tooltip__tag" id="tipTag">Component</span>
+      <span class="tooltip__tag" id="tipTag">コンポーネント</span>
       <h3 id="tipTitle">—</h3>
       <div class="tooltip__row">
-        <span>Status</span>
+        <span>状況</span>
         <strong id="tipStatus" class="tooltip__status">—</strong>
       </div>
       <div class="tooltip__row">
-        <span>Schedule</span>
+        <span>スケジュール</span>
         <strong id="tipSchedule">—</strong>
       </div>
       <div class="tooltip__row linear-only">
-        <span>Planned</span>
+        <span>計画</span>
         <strong id="tipPlanned">—</strong>
       </div>
       <div class="tooltip__row linear-only">
-        <span>Location</span>
+        <span>位置</span>
         <strong id="tipLocation">—</strong>
       </div>
     </div>
@@ -702,20 +702,20 @@
           <div class="fin-modal__title-wrap">
             <span class="fin-modal__icon" id="finModalIcon" aria-hidden="true">&#9650;</span>
             <div>
-              <h3 id="finModalTitle">Risk Breakdown</h3>
+              <h3 id="finModalTitle">リスクの内訳</h3>
               <span class="fin-modal__sub" id="finModalSub">&nbsp;</span>
             </div>
           </div>
-          <button class="panel-collapse" type="button" data-modal-close aria-label="Close breakdown">&#10005;</button>
+          <button class="panel-collapse" type="button" data-modal-close aria-label="内訳を閉じる">&#10005;</button>
         </div>
         <div class="fin-modal__total">
-          <span class="fin-modal__total-k" id="finModalTotalLabel">Total exposure</span>
+          <span class="fin-modal__total-k" id="finModalTotalLabel">リスク総額</span>
           <strong class="fin-modal__total-v" id="finModalTotal">&mdash;</strong>
         </div>
         <ul class="fin-modal__list" id="finModalList"></ul>
         <div class="fin-modal__foot">
-          <span class="fin-modal__synced">&#9679; Synced to 3D map geometry</span>
-          <button class="fin-modal__close-btn" type="button" data-modal-close>Close</button>
+          <span class="fin-modal__synced">&#9679; 3D マップのジオメトリと連動</span>
+          <button class="fin-modal__close-btn" type="button" data-modal-close>閉じる</button>
         </div>
       </div>
     </div>

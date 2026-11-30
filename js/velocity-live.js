@@ -84,10 +84,22 @@ export function gasAssess(values) {
   return { level, drivers };
 }
 
+/**
+ * フィードから届く英語のカテゴリ名を日本語に変換（velocity.js の categories と対応）。
+ * 未知の値は原文のまま返す。
+ */
+const CATEGORY_JA = {
+  Comfortable: "快適", Elevated: "やや高い", High: "高い", Excessive: "過大",
+  Good: "良好", Moderate: "普通", "Very High": "非常に高い",
+  Normal: "正常", Watch: "注意", Caution: "警戒", Hazard: "危険",
+  Calm: "静穏", Breeze: "微風", Windy: "強風"
+};
+export const categoryJa = (c) => (c == null ? c : CATEGORY_JA[c] ?? c);
+
 /** Compact floating-label text: the category word, plus which gases drive it. */
 function gasLabelText(cat, drivers) {
-  if (!drivers || !drivers.length) return cat || "Normal";
-  return `${cat}: ${drivers.map((d) => d.label).join(", ")}`;
+  if (!drivers || !drivers.length) return cat || "正常";
+  return `${cat}: ${drivers.map((d) => d.label).join("、")}`;
 }
 
 // -----------------------------------------------------------------------------
@@ -156,7 +168,7 @@ const graphicToRec = new Map(); // any sensor graphic → its record (click-to-i
 
 // Anonymised, non-identifying names for the click popup — never the real site /
 // neighbour labels, which could point to a specific property.
-const TYPE_LABEL = { noise: "Noise sensor", dust: "Dust sensor", gas: "Gas monitor", wind: "Wind sensor" };
+const TYPE_LABEL = { noise: "騒音センサー", dust: "粉じんセンサー", gas: "ガス モニター", wind: "風速センサー" };
 
 // Visibility state — markers hidden until the user asks; each type filterable.
 let locationsVisible = false;
@@ -168,8 +180,8 @@ function ensureLayers(scene) {
     crane: { mode: "absolute-height" }
   };
   for (const [name, elevationInfo] of Object.entries(modes)) {
-    const cones = new GraphicsLayer({ id: `velCones-${name}`, title: "Live sensors (Velocity)", elevationInfo, visible: false });
-    const labels = new GraphicsLayer({ id: `velLabels-${name}`, title: "Live sensor labels (Velocity)", elevationInfo, visible: false });
+    const cones = new GraphicsLayer({ id: `velCones-${name}`, title: "リアルタイム センサー（Velocity）", elevationInfo, visible: false });
+    const labels = new GraphicsLayer({ id: `velLabels-${name}`, title: "リアルタイム センサーのラベル（Velocity）", elevationInfo, visible: false });
     layers[name] = { cones, labels };
     orbLayers.push(cones);
     labelLayers.push(labels);
@@ -320,13 +332,13 @@ export function getVisibilityState() {
 // scene keeps default Esri popups off, so progress-interaction.js calls these
 // on a click hitTest and we render our own glass card (never a real sensor id).
 // -----------------------------------------------------------------------------
-const COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+const COMPASS16 = ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"];
 const compass16 = (deg) => (deg == null ? "—" : COMPASS16[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16]);
 
 function fmtClock(ts) {
   if (!ts) return "—";
   try {
-    return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    return new Date(ts).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   } catch {
     return "—";
   }
@@ -343,9 +355,9 @@ function readSensor(rec) {
       hero: w.speed == null ? "—" : `${round(w.speed)}`,
       unit: "m/s",
       rows: [
-        ["Gust", w.gust == null ? "—" : `${round(w.gust)} m/s`],
-        ["Direction", w.dir == null ? "—" : `${compass16(w.dir)} · ${round(w.dir)}°`],
-        ["Elevation", w.elev == null ? "—" : `${round(w.elev)} m`]
+        ["最大瞬間風速", w.gust == null ? "—" : `${round(w.gust)} m/s`],
+        ["風向", w.dir == null ? "—" : `${compass16(w.dir)} · ${round(w.dir)}°`],
+        ["高さ", w.elev == null ? "—" : `${round(w.elev)} m`]
       ]
     };
   }
@@ -363,8 +375,8 @@ function readSensor(rec) {
       hero: g.category || "—",
       unit: "",
       note: drivers.length
-        ? `Watching ${drivers.map((d) => d.label).join(", ")}`
-        : "All six gases within limits",
+        ? `注意: ${drivers.map((d) => d.label).join("、")}`
+        : "6 種類のガスはすべて基準内",
       rows: [
         ["CO", q(g.co, "ppm"), rc("co")],
         ["CO₂", q(g.co2, "ppm"), rc("co2")],
@@ -386,9 +398,9 @@ function readSensor(rec) {
     hero: s.v == null ? "—" : `${round(s.v)}`,
     unit,
     rows: [
-      ["Placement", rec.offsite ? "Off-site receptor" : "Site boundary"],
-      ["Caution above", `${thr[0]} ${unit}`],
-      ["Alert scale", `${thr[0]} · ${thr[1]} · ${thr[2]}`]
+      ["設置場所", rec.offsite ? "敷地外の受音点" : "敷地境界"],
+      ["注意の基準", `${thr[0]} ${unit} 以上`],
+      ["警報の段階", `${thr[0]} · ${thr[1]} · ${thr[2]}`]
     ]
   };
 }
@@ -460,15 +472,15 @@ function renderPopup() {
   const unit = r.unit ? `<span class="sensor-pop__unit">${r.unit}</span>` : "";
   const note = r.note ? `<div class="sensor-pop__note" style="color:${color}">${r.note}</div>` : "";
   popEl.innerHTML =
-    '<button class="sensor-pop__close" aria-label="Close">×</button>' +
-    '<div class="sensor-pop__tag">Live sensor</div>' +
+    '<button class="sensor-pop__close" aria-label="閉じる">×</button>' +
+    '<div class="sensor-pop__tag">リアルタイム センサー</div>' +
     `<div class="sensor-pop__name">${popRec.displayName}</div>` +
     `<div class="sensor-pop__status"><span class="sensor-pop__dot" style="background:${color}; box-shadow:0 0 9px ${color}"></span>` +
     `<span class="sensor-pop__cat" style="color:${color}">${r.cat || "—"}</span></div>` +
     `<div class="sensor-pop__hero"><strong>${r.hero}</strong>${unit}</div>` +
     note +
     `<ul class="sensor-pop__rows">${rows}</ul>` +
-    `<div class="sensor-pop__foot">As of ${fmtClock(r.ts)} · ArcGIS Velocity</div>`;
+    `<div class="sensor-pop__foot">${fmtClock(r.ts)} 時点 · ArcGIS Velocity</div>`;
 }
 
 function placePopup(x, y) {
@@ -538,7 +550,7 @@ function onWind(a) {
     gust: num(a.WindGust_ms),
     dir: num(a.WindDir_deg),
     elev: num(a.Elevation),
-    category: a.WindCategory ?? null,
+    category: categoryJa(a.WindCategory) ?? null,
     level: lvl,
     ts: Date.now()
   });
@@ -550,7 +562,7 @@ function onNoise(a) {
   if (v == null) return null;
   const id = a.SensorID;
   (liveStore.noise.bySensor[id] ||= {}).v = v;
-  liveStore.noise.bySensor[id].category = a.NoiseCategory ?? null;
+  liveStore.noise.bySensor[id].category = categoryJa(a.NoiseCategory) ?? null;
   liveStore.noise.bySensor[id].ts = Date.now();
   recomputeMax("noise", VELOCITY.noise.thresholds);
   const lvl = stepUp(v, VELOCITY.noise.thresholds);
@@ -562,7 +574,7 @@ function onDust(a) {
   if (v == null) return null;
   const id = a.SensorID;
   (liveStore.dust.bySensor[id] ||= {}).v = v;
-  liveStore.dust.bySensor[id].category = a.DustCategory ?? null;
+  liveStore.dust.bySensor[id].category = categoryJa(a.DustCategory) ?? null;
   liveStore.dust.bySensor[id].ts = Date.now();
   recomputeMax("dust", VELOCITY.dust.thresholds);
   const lvl = stepUp(v, VELOCITY.dust.thresholds);
@@ -581,7 +593,7 @@ function onGas(a) {
   // Grade from the readings themselves so the category word, the colour and the
   // named drivers always agree — if it says Watch, the drivers say which gas.
   const { level, drivers } = gasAssess(values);
-  const cat = VELOCITY.gas.categories[level] ?? a.GasCategory ?? null;
+  const cat = VELOCITY.gas.categories[level] ?? categoryJa(a.GasCategory) ?? null;
   Object.assign(liveStore.gas, { category: cat, level, drivers, ...values, ts: Date.now() });
   return { id: a.SensorID, level, text: gasLabelText(cat, drivers), num: null };
 }

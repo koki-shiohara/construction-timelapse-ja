@@ -330,9 +330,9 @@ export function createExplode({ scene, view, playback }) {
     button.title = disabledReason
       ? disabledReason
       : busy
-        ? "Preparing the exploded view…"
+        ? "分解表示を準備中…"
         : on
-          ? "Collapse the exploded view"
+          ? "分解表示を元に戻す"
           : EXPLODE.title;
   }
 
@@ -535,7 +535,7 @@ export function createExplode({ scene, view, playback }) {
    * restores the authored layers — e.g. under the Photorealistic basemap, whose
    * mesh ground would skew the `relative-to-ground` lift.
    */
-  function setEnabled(enabled, reason = "The exploded view isn't available right now") {
+  function setEnabled(enabled, reason = "現在、分解表示は使用できません") {
     disabledReason = enabled ? null : reason;
     if (!enabled) {
       if (splitting) splitting.then(() => disabledReason && moving && unsplit()).finally(render);

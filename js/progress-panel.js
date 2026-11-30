@@ -41,24 +41,24 @@ export function renderProgressPanel(stats, context = {}) {
   setText("progTotal", hasData ? fmt(stats.total) : "—");
   setText(
     "progInstalledPct",
-    hasData ? `${pct(stats.installedPct)} built` : "—"
+    hasData ? `${pct(stats.installedPct)} 施工済み` : "—"
   );
 
   const sub = document.getElementById("progSub");
   if (sub) {
     const days = Math.round(stats.daysBehind ?? 0);
-    let text = "Status unavailable";
+    let text = "状況を取得できません";
     if (hasData) {
       if (context.scope) {
         text =
           stats.behind > 0
-            ? `${context.scope} · ${fmt(stats.behind)} behind · ~${days}d`
-            : `${context.scope} · on track`;
+            ? `${context.scope} · ${fmt(stats.behind)} 件遅延 · 約${days}日`
+            : `${context.scope} · 計画どおり`;
       } else {
         text =
           stats.behind > 0
-            ? `~${days} days behind · ${fmt(stats.behind)} components`
-            : "On schedule";
+            ? `約${days}日遅れ · ${fmt(stats.behind)} コンポーネント`
+            : "計画どおり";
       }
     }
     sub.textContent = text;

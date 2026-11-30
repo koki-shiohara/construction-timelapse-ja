@@ -175,7 +175,7 @@ function toast(text, tone = "info") {
   toastEl.classList.add("is-visible");
   clearTimeout(toastTimer);
   // Long instructions stay up long enough to read.
-  toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), Math.max(5200, text.length * 60));
+  toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), Math.max(5200, text.length * 150));
 }
 
 /**
@@ -251,28 +251,28 @@ async function signedInOrg() {
  */
 async function diagnoseFailure(err) {
   const [org, refusal] = await Promise.all([signedInOrg(), googleRefusal()]);
-  const orgName = org?.name ?? "your ArcGIS organization";
+  const orgName = org?.name ?? "ご利用の ArcGIS 組織";
   if (org?.g3d === false || /g3dTilesEnabled-false/i.test(err?.name ?? "")) {
     return {
       org,
       refusal,
-      reason: `${orgName} doesn't allow the Google Photorealistic 3D basemap`,
+      reason: `${orgName} では Google フォトリアリスティック 3D ベースマップが許可されていません`,
       help:
-        `${orgName} doesn't have the Google Photorealistic 3D basemap turned on. An admin must turn on ` +
-        `"Allow members to use Google Photorealistic 3D basemap" in Organization › Settings › Map — then reload this page.`
+        `${orgName} では Google フォトリアリスティック 3D ベースマップが有効になっていません。管理者が ` +
+        `[組織] › [設定] › [マップ] で「Allow members to use Google Photorealistic 3D basemap」をオンにしてから、このページを再読み込みしてください。`
     };
   }
   const detail = refusal?.message ?? (refusal ? null : err?.message);
   return {
     org,
     refusal,
-    reason: `Google's 3D tiles didn't load for ${REFERRER} with ${orgName}'s key${detail ? ` — ${detail}` : ""}`,
+    reason: `${orgName} のキーでは ${REFERRER} に Google の 3D タイルを読み込めませんでした${detail ? `（${detail}）` : ""}`,
     help:
-      `Google's Photorealistic 3D tiles didn't load (signed in to ${orgName}).` +
-      `${refusal?.message ? ` Google said: “${refusal.message}”` : detail ? ` (${detail})` : ""} To stream them ` +
-      `to a custom app, an admin of ${orgName} must open Organization › Settings › Map, turn on "Allow use in ` +
-      `ArcGIS Enterprise and custom applications" and add exactly ${REFERRER} (the site address, without a ` +
-      `path) under "Add allowed referrers" — then reload this page.`
+      `Google フォトリアリスティック 3D タイルを読み込めませんでした（サインイン先: ${orgName}）。` +
+      `${refusal?.message ? ` Google からの応答:「${refusal.message}」` : detail ? `（${detail}）` : ""} カスタム アプリで表示するには、` +
+      `${orgName} の管理者が [組織] › [設定] › [マップ] を開き、「Allow use in ` +
+      `ArcGIS Enterprise and custom applications」をオンにして、「Add allowed referrers」に ${REFERRER}（パスを含まないサイトのアドレス）を ` +
+      `そのまま追加してから、このページを再読み込みしてください。`
   };
 }
 
@@ -317,12 +317,12 @@ export function createBasemapToggle({ scene, initial, onChange }) {
     button.setAttribute("aria-pressed", String(on));
     button.setAttribute("aria-busy", String(busy));
     button.title = busy
-      ? "Loading the Photorealistic 3D basemap…"
+      ? "フォトリアリスティック 3D ベースマップを読み込み中…"
       : on
-        ? "Photorealistic 3D basemap on — click for the dark basemap"
+        ? "フォトリアリスティック 3D ベースマップ: オン（クリックするとダーク ベースマップに戻ります）"
         : unavailable
-          ? `Photorealistic 3D basemap unavailable: ${unavailable.reason}`
-          : "Photorealistic 3D basemap (Google, ArcGIS sign-in required)";
+          ? `フォトリアリスティック 3D ベースマップは利用できません: ${unavailable.reason}`
+          : "フォトリアリスティック 3D ベースマップ（Google、ArcGIS へのサインインが必要）";
   }
 
   function setMode(next) {
@@ -357,7 +357,7 @@ export function createBasemapToggle({ scene, initial, onChange }) {
       busy = false;
       render();
       const aborted = /abort|cancel/i.test(`${err?.name} ${err?.message}`);
-      toast(aborted ? "Sign-in cancelled — staying on the dark basemap." : `Sign-in failed: ${err?.message ?? err}`, "warn");
+      toast(aborted ? "サインインがキャンセルされました。ダーク ベースマップのまま表示します。" : `サインインに失敗しました: ${err?.message ?? err}`, "warn");
       return;
     }
 
@@ -367,7 +367,7 @@ export function createBasemapToggle({ scene, initial, onChange }) {
       await Promise.all(googleLayers(authored).map((layer) => layer.load()));
       busy = false;
       setMode("photoreal");
-      toast("Photorealistic 3D basemap on, with the scene's 3D mask along the alignment.");
+      toast("フォトリアリスティック 3D ベースマップをオンにしました（路線沿いにシーンの 3D マスクを適用）。");
     } catch (err) {
       await fallBack(err);
     }
@@ -387,7 +387,7 @@ export function createBasemapToggle({ scene, initial, onChange }) {
 
   // Asked for Photorealistic but not signed in yet: say how to get there.
   if (mode === "dark" && wantsPhotoreal()) {
-    toast("Sign in from the Photorealistic button (right) to see the authored 3D basemap.");
+    toast("シーン作成時の 3D ベースマップを表示するには、右側のフォトリアリスティック ボタンからサインインしてください。");
     rememberMode("dark");
   }
 

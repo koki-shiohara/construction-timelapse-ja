@@ -21,7 +21,7 @@ const CSS = `
   padding: 9px 15px; border-radius: 999px;
   border: 1px solid rgba(72, 223, 229, 0.42);
   background: rgba(14, 18, 32, 0.66); color: #eaf6f7;
-  font: 600 13px/1 "Inter", "Segoe UI", system-ui, sans-serif; cursor: pointer;
+  font: 600 13px/1 "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif; cursor: pointer;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(72, 223, 229, 0.6);
   transition: opacity .2s ease, transform .2s ease, box-shadow .2s ease;
@@ -48,7 +48,7 @@ const CSS = `
   box-shadow: 0 22px 60px -18px rgba(0, 0, 0, 0.85), 0 0 30px -10px rgba(72, 223, 229, 0.4);
   opacity: 0; pointer-events: none; transform: translateY(10px);
   transition: opacity .22s ease, transform .22s ease; overflow: hidden;
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
 }
 .help-panel.is-open { opacity: 1; pointer-events: auto; transform: none; }
 .help-panel[hidden] { display: none; }
@@ -89,7 +89,7 @@ const CSS = `
 .help-item__q {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 2px; border: none; background: transparent; color: #eaf1fb;
-  font: 600 13px/1.3 "Inter", "Segoe UI", system-ui, sans-serif;
+  font: 600 13px/1.3 "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
   text-align: left; cursor: pointer; transition: color .15s ease;
 }
 .help-item__q:hover { color: #6bf0f5; }
@@ -141,10 +141,10 @@ export function createHelp(pageKey, { showFab = true } = {}) {
   // --- FAB ------------------------------------------------------------------
   const fab = el("button", "help-fab");
   fab.type = "button";
-  fab.setAttribute("aria-label", "Open the on-screen guide");
-  fab.title = "What am I looking at? — open the guide";
+  fab.setAttribute("aria-label", "画面ガイドを開く");
+  fab.title = "この画面の見方 — ガイドを開く";
   fab.innerHTML =
-    '<span class="help-fab__icon" aria-hidden="true">?</span><span class="help-fab__label">Help</span>';
+    '<span class="help-fab__icon" aria-hidden="true">?</span><span class="help-fab__label">ヘルプ</span>';
   // Sit above the Esri badge where one is present (index / progress views).
   if (document.querySelector(".esri-badge")) fab.classList.add("help-fab--raised");
 
@@ -154,13 +154,13 @@ export function createHelp(pageKey, { showFab = true } = {}) {
   panel.dataset.guide = pageKey;
   panel.hidden = !showFab;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", pageKey === "sensors" ? "Sensor readings help" : "On-screen guide");
+  panel.setAttribute("aria-label", pageKey === "sensors" ? "センサー値のヘルプ" : "画面ガイド");
 
   const head = el("header", "help-panel__head");
   head.appendChild(el("span", "help-panel__title", content.title));
   const closeBtn = el("button", "help-panel__close");
   closeBtn.type = "button";
-  closeBtn.setAttribute("aria-label", "Close guide");
+  closeBtn.setAttribute("aria-label", "ガイドを閉じる");
   closeBtn.innerHTML = "✕";
   head.appendChild(closeBtn);
 
@@ -194,7 +194,7 @@ export function createHelp(pageKey, { showFab = true } = {}) {
         ? "#linearIotDetail .sensor-detail__sources" : "#sensorDetailPanel .sensor-detail__sources");
       sourceStatus.replaceChildren();
       if (source) sourceStatus.append(...[...source.children].map(node => node.cloneNode(true)));
-      else sourceStatus.textContent = "The IoT panel is still loading.";
+      else sourceStatus.textContent = "IoT パネルを読み込み中です。";
     }
     panel.hidden = false;
     panel.classList.add("is-open");

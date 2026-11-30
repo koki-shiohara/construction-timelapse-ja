@@ -282,7 +282,7 @@ ${selection}    <Visibility DefaultVisibility="true" />
  */
 export async function exportBcf({
   failedElements = [],
-  ruleName = "IDS rule failure",
+  ruleName = "IDS ルール違反",
   view,
   description,
   author = "ids-audit@construction-timelapse",
@@ -310,8 +310,8 @@ export async function exportBcf({
   // 3) Issue body.
   const desc =
     description ??
-    `${guids.length} element(s) fail the IDS rule “${ruleName}”. ` +
-      `Camera and snapshot captured from the ArcGIS scene on ${date}.`;
+    `${guids.length} 件の要素が IDS ルール「${ruleName}」に適合していません。` +
+      `カメラ位置とスナップショットは ${date} に ArcGIS シーンから取得しました。`;
 
   // 4) Zip in the BCF 2.1 layout: bcf.version at the root, one folder per topic
   //    (named by its GUID) holding markup, viewpoint and snapshot.
@@ -330,7 +330,7 @@ export async function exportBcf({
   // 5) Trigger the download.
   const safeName =
     fileName ??
-    `${ruleName.replace(/[^\w.-]+/g, "_").replace(/^_+|_+$/g, "") || "ids-issue"}.bcfzip`;
+    `${ruleName.replace(/[^\p{L}\p{N}_.-]+/gu, "_").replace(/^_+|_+$/g, "") || "ids-issue"}.bcfzip`;
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

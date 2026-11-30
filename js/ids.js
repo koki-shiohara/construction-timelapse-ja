@@ -131,17 +131,17 @@ function parseRequirements(specEl) {
 export function parseIds(text) {
   const doc = new DOMParser().parseFromString(text, "application/xml");
   if (doc.getElementsByTagName("parsererror").length) {
-    throw new Error("the file is not well-formed XML");
+    throw new Error("XML の形式が正しくありません");
   }
 
   const root = doc.documentElement;
   if (!root || root.localName !== "ids") {
-    throw new Error("the file is not a buildingSMART IDS document");
+    throw new Error("buildingSMART IDS のドキュメントではありません");
   }
 
   const infoEl = firstByLocal(root, "info");
   const info = {
-    title: textOf(firstByLocal(infoEl, "title")) || "Information Delivery Specification",
+    title: textOf(firstByLocal(infoEl, "title")) || "情報納品仕様（IDS）",
     version: textOf(firstByLocal(infoEl, "version")),
     description: textOf(firstByLocal(infoEl, "description")),
     author: textOf(firstByLocal(infoEl, "author")),
@@ -154,7 +154,7 @@ export function parseIds(text) {
   const specifications = allByLocal(specsEl, "specification")
     .filter((el) => el.parentElement?.localName === "specifications")
     .map((el) => ({
-      name: el.getAttribute("name") || "Specification",
+      name: el.getAttribute("name") || "仕様",
       identifier: el.getAttribute("identifier") || "",
       description: el.getAttribute("description") || "",
       instructions: el.getAttribute("instructions") || "",
@@ -174,6 +174,6 @@ export function parseIds(text) {
  */
 export async function loadIds(url) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Could not load IDS (${res.status})`);
+  if (!res.ok) throw new Error(`IDS を読み込めませんでした（${res.status}）`);
   return parseIds(await res.text());
 }

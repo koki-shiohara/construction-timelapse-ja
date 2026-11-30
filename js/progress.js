@@ -49,10 +49,10 @@ function showBootError(message) {
 }
 
 window.addEventListener("error", (e) =>
-  showBootError(`Script error: ${e.message}`)
+  showBootError(`スクリプト エラー: ${e.message}`)
 );
 window.addEventListener("unhandledrejection", (e) =>
-  showBootError(`Load error: ${e.reason?.message ?? e.reason}`)
+  showBootError(`読み込みエラー: ${e.reason?.message ?? e.reason}`)
 );
 
 async function boot() {
@@ -61,7 +61,7 @@ async function boot() {
   // Watchdog: if the scene never becomes ready, say so instead of hanging.
   const watchdog = setTimeout(() => {
     showBootError(
-      "Scene is taking unusually long to load — check the browser console (F12) for the underlying error."
+      "シーンの読み込みに時間がかかっています。原因はブラウザーのコンソール（F12）で確認してください。"
     );
   }, 20000);
 
@@ -69,7 +69,7 @@ async function boot() {
     await view.when();
   } catch (err) {
     clearTimeout(watchdog);
-    showBootError(`Unable to load WebScene: ${err?.message ?? err}`);
+    showBootError(`WebScene を読み込めませんでした: ${err?.message ?? err}`);
     return;
   }
   clearTimeout(watchdog);
@@ -120,7 +120,7 @@ async function boot() {
     onChange: (mode) =>
       explode.setEnabled(
         mode !== "photoreal",
-        "Exploded view works on the dark basemap — turn Photorealistic 3D off to use it"
+        "分解表示はダーク ベースマップでのみ使えます。使うにはフォトリアリスティック 3D をオフにしてください"
       )
   });
 

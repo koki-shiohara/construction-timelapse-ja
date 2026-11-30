@@ -16,52 +16,52 @@ const ARROW = `<svg class="res-card__arrow" viewBox="0 0 24 24" fill="none" stro
 
 const GROUPS = [
   {
-    group: "Methodology guide",
+    group: "手法ガイド",
     items: [
       {
-        badge: "Guide",
-        title: "Build a custom ArcGIS web app with AI-Assisted Engineering",
-        desc: "The interactive methodology guide behind this app.",
+        badge: "ガイド",
+        title: "AI 支援エンジニアリングで ArcGIS のカスタム Web アプリを構築（英語）",
+        desc: "このアプリの開発手法を解説したインタラクティブなガイドです。",
         href: "https://dchantlos.github.io/arcgisdev/"
       }
     ]
   },
   {
-    group: "Developer blogs",
+    group: "開発者向けブログ",
     items: [
       {
-        badge: "Blog",
-        title: "Create a 4D simulation with a scene layer & hosted 3D object — Part 1",
+        badge: "ブログ",
+        title: "シーン レイヤーとホスト 3D オブジェクトで 4D シミュレーションを作成 — パート 1（英語）",
         desc: "ArcGIS Blog · AEC",
         href: "https://www.esri.com/arcgis-blog/products/arcgis-pro/aec/create-a-4d-simulation-with-a-scene-layer-and-hosted-3d-object-part-1"
       },
       {
-        badge: "Blog",
-        title: "4D simulation leveraging scene layer & hosted 3D object — Part 2",
+        badge: "ブログ",
+        title: "シーン レイヤーとホスト 3D オブジェクトを活用した 4D シミュレーション — パート 2（英語）",
         desc: "ArcGIS Blog · AEC",
         href: "https://www.esri.com/arcgis-blog/products/arcgis-pro/aec/4d-simulation-leveraging-scene-layer-3d-object-hosted-part-2"
       }
     ]
   },
   {
-    group: "Source & documentation",
+    group: "ソースコードとドキュメント",
     items: [
       {
-        badge: "Guide",
-        title: "IFC and schedule workflows",
-        desc: "Link activities to components, report installation in Field Maps, build the JavaScript views, and refresh a P6 schedule.",
+        badge: "ガイド",
+        title: "IFC とスケジュールのワークフロー（英語）",
+        desc: "作業とコンポーネントの紐付け、Field Maps での設置報告、JavaScript ビューの構築、P6 スケジュールの更新を解説しています。",
         href: "https://dchantlos.github.io/construction-timelapse/docs/ifc-schedule-workflows.html"
       },
       {
         badge: "GitHub",
-        title: "Source code on GitHub",
-        desc: "dchantlos/construction-timelapse — the full app repository.",
+        title: "GitHub のソースコード（原典）",
+        desc: "dchantlos/construction-timelapse — アプリ全体のリポジトリです。",
         href: "https://github.com/dchantlos/construction-timelapse"
       },
       {
-        badge: "Docs",
-        title: "Documentation",
-        desc: "How the IDS audit, 3D highlight & BCF export work.",
+        badge: "ドキュメント",
+        title: "ドキュメント（英語）",
+        desc: "IDS 監査、3D 強調表示、BCF エクスポートの仕組みを解説しています。",
         href: "https://github.com/dchantlos/construction-timelapse/tree/main/documentation"
       }
     ]
@@ -75,7 +75,7 @@ const CSS = `
   padding: 9px 15px; border-radius: 999px;
   border: 1px solid rgba(72, 223, 229, 0.42);
   background: rgba(14, 18, 32, 0.66); color: #eaf6f7; cursor: pointer;
-  font: 600 13px/1 "Inter", "Segoe UI", system-ui, sans-serif; letter-spacing: 0.01em;
+  font: 600 13px/1 "Inter", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif; letter-spacing: 0.01em;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(72, 223, 229, 0.6);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
@@ -212,10 +212,10 @@ function buildModal() {
       <div class="res-modal__head">
         <span class="res-modal__icon">${CAP}</span>
         <div class="res-modal__titles">
-          <h2 class="res-modal__title" id="resModalTitle">Resources</h2>
-          <p class="res-modal__sub">Learn the tech behind this app</p>
+          <h2 class="res-modal__title" id="resModalTitle">リソース</h2>
+          <p class="res-modal__sub">このアプリを支える技術を学ぶ</p>
         </div>
-        <button class="res-modal__close" type="button" data-res-close aria-label="Close resources">&#10005;</button>
+        <button class="res-modal__close" type="button" data-res-close aria-label="リソースを閉じる">&#10005;</button>
       </div>
       <div class="res-modal__body">${groups}</div>
     </div>`;
@@ -230,8 +230,8 @@ function buildFab() {
   btn.className = "res-fab";
   btn.setAttribute("aria-haspopup", "dialog");
   btn.setAttribute("aria-expanded", "false");
-  btn.title = "Resources — blogs & developer guides";
-  btn.innerHTML = `${CAP}<span class="res-fab__label">Resources</span>`;
+  btn.title = "リソース — ブログと開発者ガイド";
+  btn.innerHTML = `${CAP}<span class="res-fab__label">リソース</span>`;
   return btn;
 }
 

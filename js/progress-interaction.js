@@ -73,7 +73,7 @@ export function createProgressInteraction(view) {
 
   /** Friendly component name derived from the "(Current)" layer title. */
   function componentLabel(graphic) {
-    const rawTitle = graphic?.layer?.title ?? graphic?.layer?.id ?? "Component";
+    const rawTitle = graphic?.layer?.title ?? graphic?.layer?.id ?? "コンポーネント";
     const match = BUILDING_LAYERS.find((l) =>
       rawTitle.toLowerCase().includes(l.id.toLowerCase())
     );
@@ -85,23 +85,23 @@ export function createProgressInteraction(view) {
   /** Map a CStatus value to a display status, schedule verdict, and colour. */
   function describeStatus(value) {
     const bucket = STATUS_BY_VALUE.get(value);
-    if (!bucket) return { status: "On site", schedule: "—", color: "#38e2ea" };
-    let schedule = "Upcoming";
-    if (value === PROGRESS_STATUS.installedValue) schedule = "Complete";
-    else if (PROGRESS_STATUS.behindValues.includes(value)) schedule = "Behind";
+    if (!bucket) return { status: "設置済み", schedule: "—", color: "#38e2ea" };
+    let schedule = "予定";
+    if (value === PROGRESS_STATUS.installedValue) schedule = "完了";
+    else if (PROGRESS_STATUS.behindValues.includes(value)) schedule = "遅延";
     return { status: bucket.label, schedule, color: bucket.color };
   }
 
   /** Schedule verdict from an element's own progress fields (the roadway). */
   function elementSchedule(attrs) {
-    if (readStatus(attrs) === PROGRESS_STATUS.installedValue) return "Complete";
+    if (readStatus(attrs) === PROGRESS_STATUS.installedValue) return "完了";
     if (Number(attrs.Prog_Overdue) === 1) {
       const days = Math.round(Number(attrs.Prog_OverdueDays) || 0);
-      return days > 0 ? `Behind · ${days} d overdue` : "Behind · due now";
+      return days > 0 ? `遅延 · ${days} 日超過` : "遅延 · 期限到来";
     }
-    if (attrs.Prog_TaskState === "In progress") return "In progress";
+    if (attrs.Prog_TaskState === "In progress") return "施工中";
     const delay = Math.round(Number(attrs.Prog_DelayDays) || 0);
-    return delay > 0 ? `Upcoming · forecast +${delay} d` : "Upcoming";
+    return delay > 0 ? `予定 · 見込み +${delay} 日` : "予定";
   }
 
   /** True for a building element that carries its own schedule attributes. */

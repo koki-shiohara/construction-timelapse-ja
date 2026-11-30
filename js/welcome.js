@@ -12,14 +12,14 @@ const SHOW_BY_DEFAULT = false;
 // The markup carries the tower's copy; the roadway swaps in its own.
 const LINEAR_COPY = {
   index: {
-    badge: "Pre-Construction · 4D Sequencing",
-    title: "Welcome to the Roadway Digital Twin",
-    desc: "Watch the Marina Bay East Elevated Roadway assemble itself exactly as the 4D schedule plans it — piles, piers, girders, deck and finishes, front by front."
+    badge: "着工前 · 4D シーケンス",
+    title: "道路のデジタルツインへようこそ",
+    desc: "Marina Bay East Elevated Roadway が 4D スケジュールの計画どおりに、杭、橋脚、桁、床版、仕上げと工区ごとに組み上がる様子をご覧ください。"
   },
   progress: {
-    badge: "During Construction · As-Built Twin",
-    title: "Simulated Construction Progress",
-    desc: "Tracking the roadway against the plan — real status, 5D cost and the pay application, read straight from every element's data."
+    badge: "施工中 · 実績ツイン",
+    title: "シミュレーションによる施工状況",
+    desc: "道路の進捗を計画と比較します。実際の状況、5D コスト、支払申請を、各要素のデータから直接読み取ります。"
   }
 };
 

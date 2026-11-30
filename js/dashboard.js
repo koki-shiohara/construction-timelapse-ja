@@ -104,7 +104,7 @@ export function createDashboard(options = {}) {
     if (onLayerClick) {
       li.tabIndex = 0;
       li.setAttribute("role", "button");
-      li.title = `Isolate ${layer.label}`;
+      li.title = `${layer.label} を分離表示`;
       const fire = () => onLayerClick(layer.id);
       li.addEventListener("click", fire);
       li.addEventListener("keydown", (e) => {
@@ -126,10 +126,10 @@ export function createDashboard(options = {}) {
     };
   });
 
-  const fmtDate = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "2-digit",
+  const fmtDate = new Intl.DateTimeFormat("ja-JP", {
     year: "numeric",
+    month: "long",
+    day: "numeric",
     timeZone: PROJECT.timeZone
   });
 
@@ -160,8 +160,8 @@ export function createDashboard(options = {}) {
       PHASES.find((p) => progress < p.until)?.name ?? PHASES.at(-1).name;
 
     // Elapsed / remaining day counters
-    el.elapsedDays.textContent = `${Math.round(elapsed / DAY_MS)}d`;
-    el.remainingDays.textContent = `${Math.round((total - elapsed) / DAY_MS)}d`;
+    el.elapsedDays.textContent = `${Math.round(elapsed / DAY_MS)}日`;
+    el.remainingDays.textContent = `${Math.round((total - elapsed) / DAY_MS)}日`;
 
     // Per-trade progress: timed trades rise floor-by-floor, offset by their
     // build order, so all trades advance together (cascading) instead of one

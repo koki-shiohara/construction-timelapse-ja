@@ -21,7 +21,7 @@ export function isContextOnlyLayer(layer, map) {
 
 /** Date formatter in the project's own time zone (local time when unset). */
 export function projectDateFormat(options) {
-  return new Intl.DateTimeFormat("en-US", { ...options, timeZone: PROJECT.timeZone });
+  return new Intl.DateTimeFormat("ja-JP", { ...options, timeZone: PROJECT.timeZone });
 }
 
 /** Epoch ms from a date attribute (epoch number, Date or ISO string). */
@@ -42,6 +42,9 @@ export function scheduleRange(start, end) {
   return fmt.formatRange ? fmt.formatRange(s, e) : `${fmt.format(s)} – ${fmt.format(e)}`;
 }
 
+/** 工区名の表示（Sched_WorkFront の値 → 日本語） */
+const FRONT_JA = { West: "西", East: "東" };
+
 /** "Ch 1,184–1,216 m · East front" from an element's chainage attributes. */
 export function chainageLabel(attrs = {}) {
   const fmt = (n) => Math.round(Number(n)).toLocaleString("en-US");
@@ -50,7 +53,7 @@ export function chainageLabel(attrs = {}) {
   let text = "";
   if (Number.isFinite(a)) text = `Ch ${fmt(a)}${Number.isFinite(b) && Math.round(b) !== Math.round(a) ? `–${fmt(b)}` : ""} m`;
   const front = attrs.Sched_WorkFront;
-  if (front && front !== "Project") text = text ? `${text} · ${front} front` : `${front} front`;
+  if (front && front !== "Project") text = text ? `${text} · ${FRONT_JA[front] ?? front}工区` : `${FRONT_JA[front] ?? front}工区`;
   return text || "—";
 }
 
@@ -123,7 +126,7 @@ export function createInteraction(view) {
   function scheduledDate(startAt) {
     const { start, end } = FALLBACK_TIME_EXTENT;
     const ms = start.getTime() + startAt * (end.getTime() - start.getTime());
-    return new Date(ms).toLocaleDateString("en-US", {
+    return new Date(ms).toLocaleDateString("ja-JP", {
       year: "numeric",
       month: "short",
       day: "numeric"
@@ -132,7 +135,7 @@ export function createInteraction(view) {
 
   /** Derive a friendly layer label + scheduled install date for a hit graphic. */
   function describe(graphic) {
-    const rawTitle = graphic?.layer?.title ?? graphic?.layer?.id ?? "Component";
+    const rawTitle = graphic?.layer?.title ?? graphic?.layer?.id ?? "コンポーネント";
     const match = BUILDING_LAYERS.find((l) =>
       rawTitle.toLowerCase().includes(l.id.toLowerCase())
     );
@@ -141,9 +144,9 @@ export function createInteraction(view) {
     // build sequence — they're already on site, so there's no scheduled date.
     if (!match) {
       return {
-        tag: "Site Context",
+        tag: "周辺環境",
         label: rawTitle.replace(/_/g, " "),
-        scheduled: "On site",
+        scheduled: "設置済み",
         phaseName: "—",
         color: "#38e2ea"
       };
@@ -154,7 +157,7 @@ export function createInteraction(view) {
       PHASES.find((p) => match.startAt < p.until)?.name ?? PHASES.at(-1).name;
 
     return {
-      tag: "Building Component",
+      tag: "建物コンポーネント",
       label: match.label,
       scheduled: scheduledDate(match.startAt),
       phaseName,

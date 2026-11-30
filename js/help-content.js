@@ -6,55 +6,56 @@
 // to a title, a one-line intro, and a list of expandable sections. `a` bodies
 // are trusted HTML fragments rendered into the accordion.
 //
-
+// 日本語版: 表示テキストを日本語化しています（構造・キーは原文のまま）。
+//
 export const HELP_CONTENT = {
   // -------------------------------------------------------------------------
   // index.html — Planned Construction Sequencing (4D timelapse)
   // -------------------------------------------------------------------------
   index: {
-    title: "Guide · Planned Sequencing",
+    title: "ガイド · 施工計画シーケンス",
     intro:
-      "A living 3D twin of Meridian Tower that assembles itself over time — exactly the way the construction schedule plans it.",
+      "Meridian Tower の 3D デジタルツインが、施工スケジュールの計画どおりに時間とともに組み上がっていきます。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "A 3D digital twin of <strong>Meridian Tower</strong> (Downtown Core District) playing back the <strong>planned</strong> build. As the timeline advances, every element appears on the date it was scheduled to be installed."
+        q: "この画面について",
+        a: "<strong>Meridian Tower</strong>（ダウンタウン コア地区）の 3D デジタルツインで、<strong>計画上</strong>の施工の流れを再生しています。タイムラインが進むと、各要素が設置予定日に表示されます。"
       },
       {
-        q: "Play & scrub the timeline",
-        a: "Use the bar along the bottom.<ul><li><strong>Play</strong> — watch the tower rise while the camera gently orbits.</li><li><strong>Slider</strong> — drag to jump to any date; the date read-out follows you. Dragging pauses playback.</li></ul>"
+        q: "タイムラインの再生と移動",
+        a: "画面下部のバーを使います。<ul><li><strong>再生</strong> — カメラがゆっくり周回しながら、タワーが立ち上がる様子を表示します。</li><li><strong>スライダー</strong> — ドラッグすると任意の日付に移動し、日付表示も連動します。ドラッグすると再生は一時停止します。</li></ul>"
       },
       {
-        q: "Construction Dashboard (left)",
-        a: "Live figures for the date on screen: overall <strong>% complete</strong>, current <strong>phase</strong>, active layers, and elapsed vs. remaining days. Click any layer in the list to <strong>isolate</strong> it in 3D — <strong>Reset</strong> brings everything back."
+        q: "施工ダッシュボード（左）",
+        a: "表示中の日付の数値をリアルタイムに表示します。全体の<strong>進捗率</strong>、現在の<strong>工程</strong>、施工中のレイヤー数、経過日数と残り日数です。リストのレイヤーをクリックすると、そのレイヤーを 3D で<strong>分離表示</strong>します。<strong>リセット</strong>で元に戻ります。"
       },
       {
-        q: "Layers panel (top-right)",
-        a: "Toggle individual building systems — structure, façade, MEP and more — on or off. Click <strong>+</strong> to expand the panel."
+        q: "レイヤー パネル（右上）",
+        a: "構造、外装、設備などの建物の部位ごとに、表示のオン／オフを切り替えます。<strong>+</strong> をクリックするとパネルが開きます。"
       },
       {
-        q: "Navigate the model (right)",
-        a: "<ul><li><strong>+ / –</strong> zoom, <strong>⟳</strong> reset the camera to home.</li><li><strong>◫ Slice</strong> — drop a cut-plane and drag its handles to look straight inside the building.</li><li><strong>⇕ Explode</strong> — spring the tower's podium, mid-rise and top apart to see how it stacks up; click again to settle it back.</li><li><strong>☑ Audit</strong> — validate the model against the buildingSMART IDS (see below).</li></ul>"
+        q: "モデルの操作（右）",
+        a: "<ul><li><strong>+ / –</strong> でズーム、<strong>⟳</strong> でカメラを初期位置に戻します。</li><li><strong>◫ スライス</strong> — 切断面を配置し、ハンドルをドラッグして建物の内部を確認します。</li><li><strong>⇕ 分解</strong> — タワーの低層部・中層部・高層部を離して、積み重なり方を確認します。もう一度クリックすると元に戻ります。</li><li><strong>☑ 監査</strong> — buildingSMART IDS でモデルを検証します（下記参照）。</li></ul>"
       },
       {
-        q: "Audit the model (☑ IDS)",
-        a: "Open the <strong>☑ IDS audit</strong> from the right-hand controls to check the live model against a <strong>buildingSMART IDS</strong> — an openBIM Information Delivery Specification. Each requirement (GlobalId, naming, predefined type, 4D scheduling, fire rating, thermal U-value, classification…) is scored <strong style=\"color:#4ade80\">pass</strong> / <strong style=\"color:#f6c445\">partial</strong> / <strong style=\"color:#fb7185\">fail</strong> against the real element data. Expand any specification for the per-layer breakdown, then click a layer to isolate it in 3D."
+        q: "モデルの監査（☑ IDS）",
+        a: "右側のコントロールから <strong>☑ IDS 監査</strong>を開くと、openBIM の情報納品仕様である <strong>buildingSMART IDS</strong> でモデルをリアルタイムにチェックできます。各要件（GlobalId、名称、定義済みタイプ、4D スケジュール、耐火等級、熱貫流率（U 値）、分類など）を実際の要素データで照合し、<strong style=\"color:#4ade80\">合格</strong> / <strong style=\"color:#f6c445\">一部合格</strong> / <strong style=\"color:#fb7185\">不合格</strong> で判定します。仕様を展開するとレイヤーごとの内訳が表示され、レイヤーをクリックすると 3D で分離表示します。"
       },
       {
-        q: "Highlight & export issues (BCF)",
-        a: "For any rule that fails, use <strong>◎ Highlight failing in 3D</strong> to fly to and ghost-highlight the exact non-compliant elements — painted red down to the individual component — then <strong>⭳ Export BCF issue</strong> to download a <strong>buildingSMART BCF 2.1</strong> file (<code>.bcfzip</code>) any BCF-aware tool can open. IFC in, IDS checked, BCF out."
+        q: "問題の強調表示とエクスポート（BCF）",
+        a: "不合格のルールでは、<strong>◎ 不適合を 3D で強調表示</strong>を使うと、該当する要素へ移動し、個々のコンポーネント単位で赤く強調表示します。続けて <strong>⭳ BCF イシューをエクスポート</strong>を使うと、BCF 対応ツールで開ける <strong>buildingSMART BCF 2.1</strong> ファイル（<code>.bcfzip</code>）をダウンロードできます。IFC を取り込み、IDS でチェックし、BCF で出力します。"
       },
       {
-        q: "Ask the timeline (✨)",
-        a: "Type a date or a phrase — “Nov 1 2025”, “60%”, “halfway”, “completion” — and the build jumps straight to that moment."
+        q: "タイムラインに質問（✨）",
+        a: "日付や語句（「2025年11月1日」「60%」「半分」「完成」など）を入力すると、その時点に移動します。"
       },
       {
-        q: "Compare to real progress",
-        a: "Use <strong>See Current Construction Progress</strong> in the top bar to switch to the as-built view and compare this plan against what has actually been built on site."
+        q: "実際の進捗と比較",
+        a: "上部バーの<strong>現在の施工状況を見る</strong>から実績ビューに切り替えると、この計画と現場で実際に施工された状況を比較できます。"
       },
       {
-        q: "Vertical or linear?",
-        a: "The <strong>Vertical | Linear</strong> switch in the top bar flips between this building and the <strong>Marina Bay East Elevated Roadway</strong>, a linear infrastructure project — you stay on the same view."
+        q: "建築と線状インフラの切り替え",
+        a: "上部バーの <strong>Vertical | Linear</strong> スイッチで、この建物と線状インフラ プロジェクトの <strong>Marina Bay East Elevated Roadway</strong> を切り替えます。表示中のビューはそのまま維持されます。"
       }
     ]
   },
@@ -63,65 +64,65 @@ export const HELP_CONTENT = {
   // progress.html — Real Construction Status (4D schedule + 5D cost)
   // -------------------------------------------------------------------------
   progress: {
-    title: "Guide · Real Construction Status",
+    title: "ガイド · 実際の施工状況",
     intro:
-      "The as-built view: what has actually been constructed on site, measured against the plan in time (4D) and cost (5D) — with real-time IoT feeds overlaid on the model.",
+      "実績ビューです。現場で実際に施工された内容を、時間（4D）とコスト（5D）の両面で計画と比較し、リアルタイムの IoT データをモデルに重ねて表示します。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "The same Meridian Tower twin, now colour-coded by <strong>real construction status</strong>. Every element shows whether it is installed or still upcoming, so you can read exactly where the job stands today."
+        q: "この画面について",
+        a: "同じ Meridian Tower のデジタルツインを、<strong>実際の施工状況</strong>で色分けしています。各要素が設置済みか予定かが分かるため、現時点の進み具合を正確に把握できます。"
       },
       {
-        q: "Status colours",
-        a: "<ul><li><strong style=\"color:#4ade80\">Green</strong> — Installed.</li><li><strong style=\"color:#3b82f6\">Blue</strong> — due within 10 days.</li><li><strong style=\"color:#e2673a\">Orange</strong> — due in 11–30 days.</li><li><strong style=\"color:#94a3b8\">Grey</strong> — 30+ days out.</li></ul>Hover any element to see its status and schedule."
+        q: "状況の色分け",
+        a: "<ul><li><strong style=\"color:#4ade80\">緑</strong> — 設置済み。</li><li><strong style=\"color:#3b82f6\">青</strong> — 10 日以内に予定。</li><li><strong style=\"color:#e2673a\">オレンジ</strong> — 11～30 日後に予定。</li><li><strong style=\"color:#94a3b8\">グレー</strong> — 30 日以上先。</li></ul>要素にカーソルを合わせると、状況とスケジュールが表示されます。"
       },
       {
-        q: "Schedule (4D) tab",
-        a: "The default left-panel view: <strong>scheduled target</strong> vs. <strong>effective progress</strong>, how far the job is <strong>behind</strong>, the overdue count, and a full <strong>status breakdown</strong>. Filter the 3D model by building layer below."
+        q: "スケジュール（4D）タブ",
+        a: "左パネルの既定の表示です。<strong>計画上の目標</strong>と<strong>実質的な進捗</strong>、<strong>遅れ</strong>の程度、期限超過の件数、<strong>状況の内訳</strong>を表示します。下部で建物のレイヤーごとに 3D モデルを絞り込めます。"
       },
       {
-        q: "Financials (5D) tab",
-        a: "Switch to the money view: budget expended, cost-to-date, estimate at completion, and <strong>CPI / SPI</strong> earned-value health, plus the current billing draw and open financial risks."
+        q: "財務（5D）タブ",
+        a: "コストの表示に切り替えます。予算消化率、累計コスト、完成時総コスト見込み、<strong>CPI / SPI</strong> によるアーンド バリューの健全性に加えて、今回の出来高請求と未解決の財務リスクを表示します。"
       },
       {
-        q: "Filter 3D Map by Cost",
-        a: "Recolour the model through a cost <strong>lens</strong> — Budget vs. Actual, Current Billing Cycle, or Financial Risk Zones. <strong>Clear filters</strong> returns the model to its real-status colours."
+        q: "コストで 3D マップを絞り込む",
+        a: "コストの<strong>観点</strong>（予算と実績、今回の請求期間、財務リスク ゾーン）でモデルを色分けし直します。<strong>フィルターを解除</strong>すると、実際の施工状況の色に戻ります。"
       },
       {
-        q: "Risk & Variance cards",
-        a: "Click a risk card — delay penalty, delayed components, or pending change orders — to open a detailed breakdown synced to the 3D geometry."
+        q: "リスクと差異のカード",
+        a: "遅延損害金、遅延しているコンポーネント、承認待ちの変更指示のカードをクリックすると、3D ジオメトリと連動した詳細な内訳が開きます。"
       },
       {
-        q: "Generate AIA Billing Report",
-        a: "Produces a formal <strong>AIA G702 / G703</strong> Application for Payment built from the live project figures."
+        q: "AIA 請求レポートの作成",
+        a: "最新のプロジェクト数値から、正式な <strong>AIA G702 / G703</strong> 支払申請書を作成します。"
       },
       {
-        q: "Real-time IoT feeds",
-        a: "The <strong>Real-Time IoT Feeds</strong> panel (bottom-left) streams real-time <strong>noise, dust, gas and wind</strong> readings from <strong>ArcGIS Velocity</strong>, alongside weather, air quality and site activity (workers / vehicles), updating continuously as new readings arrive."
+        q: "リアルタイム IoT フィード",
+        a: "<strong>リアルタイム IoT フィード</strong> パネル（左下）には、<strong>ArcGIS Velocity</strong> から配信される<strong>騒音・粉じん・ガス・風</strong>の測定値が、気象、大気質、現場の稼働状況（作業員・車両）とともにリアルタイムで表示され、新しい測定値が届くたびに更新されます。"
       },
       {
-        q: "Show sensors on the map",
-        a: "Hit <strong>Show</strong> in the panel's location controls to drop each sensor onto the 3D model as a glowing, gently pulsing orb, colour-coded by its reading. Filter with the chips — <strong>All · Noise · Dust · Gas · Wind</strong> — to isolate one type; press <strong>Show</strong> again to hide them."
+        q: "センサーを地図に表示",
+        a: "パネルの位置コントロールで<strong>表示</strong>を押すと、各センサーが測定値に応じて色分けされた、ゆっくり脈動する光る球として 3D モデル上に表示されます。<strong>すべて · 騒音 · 粉じん · ガス · 風</strong>のチップで種類を絞り込めます。もう一度<strong>表示</strong>を押すと非表示になります。"
       },
       {
-        q: "Inspect a sensor",
-        a: "Click any orb for a live pop-up showing its latest reading, category and status. Sensor identities are anonymised (e.g. “Noise sensor 1”, “Gas monitor”)."
+        q: "センサーの確認",
+        a: "球をクリックすると、最新の測定値、カテゴリ、状態を示すポップアップが表示されます。センサーの識別情報は匿名化されています（例:「騒音センサー 1」「ガス モニター」）。"
       },
       {
-        q: "Real-Time IoT Feeds · Overview (⤢)",
-        a: "Press <strong>⤢</strong> on the feeds panel to open the <strong>Real-Time IoT Feeds · Overview</strong> — a full dashboard of live conditions plus a per-feed breakdown. <strong>⤡</strong> returns to the summary."
+        q: "リアルタイム IoT フィード · 概要（⤢）",
+        a: "フィード パネルの <strong>⤢</strong> を押すと、<strong>リアルタイム IoT フィード · 概要</strong>が開きます。現在の状況の全体ダッシュボードと、フィードごとの内訳を確認できます。<strong>⤡</strong> で要約表示に戻ります。"
       },
       {
-        q: "Which gases to watch",
-        a: "When gas readings climb, the panel, pop-up and on-map label name the exact gases driving it — worst first (e.g. “Watch: CO, VOC”) — so you can see which factors need attention, not just an overall category."
+        q: "注意すべきガス",
+        a: "ガスの測定値が上昇すると、パネル、ポップアップ、地図上のラベルに、原因となっているガスの名前が深刻な順に表示されます（例:「注意: CO、VOC」）。全体のカテゴリだけでなく、どの要因に注意が必要かが分かります。"
       },
       {
-        q: "Navigate & Spin",
-        a: "Zoom, reset, <strong>◫ Slice</strong> or <strong>⇕ Explode</strong> the model on the right — Explode springs the podium, mid-rise and top apart. Press <strong>Spin</strong> at the bottom to orbit the building."
+        q: "操作と回転",
+        a: "右側でズーム、リセット、<strong>◫ スライス</strong>、<strong>⇕ 分解</strong>を操作できます。分解では低層部・中層部・高層部を離して表示します。下部の<strong>回転</strong>を押すと、建物の周囲をカメラが周回します。"
       },
       {
-        q: "Vertical or linear?",
-        a: "The <strong>Vertical | Linear</strong> switch in the top bar flips between this building and the <strong>Marina Bay East Elevated Roadway</strong>, a linear infrastructure project — you stay on the same view."
+        q: "建築と線状インフラの切り替え",
+        a: "上部バーの <strong>Vertical | Linear</strong> スイッチで、この建物と線状インフラ プロジェクトの <strong>Marina Bay East Elevated Roadway</strong> を切り替えます。表示中のビューはそのまま維持されます。"
       }
     ]
   },
@@ -130,37 +131,37 @@ export const HELP_CONTENT = {
   // report.html — AIA G702/G703 Application for Payment
   // -------------------------------------------------------------------------
   report: {
-    title: "Guide · AIA Application for Payment",
+    title: "ガイド · AIA 支払申請書",
     intro:
-      "A formal AIA-style Application & Certificate for Payment, generated from the project's live financial data.",
+      "プロジェクトの最新の財務データから作成した、AIA 形式の正式な支払申請書・支払証明書です。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "A standard <strong>AIA G702 / G703</strong> pay application for Meridian Tower — the document a contractor submits to bill the owner for the work completed in a period."
+        q: "この画面について",
+        a: "Meridian Tower の標準的な <strong>AIA G702 / G703</strong> 支払申請書です。請負者が、期間中に完了した工事の代金を発注者に請求するために提出する書類です。"
       },
       {
-        q: "Net Amount Due (top)",
-        a: "The certified payment being requested for this billing period, after retainage is withheld — the headline figure the owner is asked to pay."
+        q: "今回の支払請求額（上部）",
+        a: "今回の請求期間について、保留金を差し引いたうえで請求する支払額です。発注者に支払いを求める中心となる金額です。"
       },
       {
-        q: "Continuation Sheet (G703)",
-        a: "A line-by-line schedule of <strong>scheduled value</strong> vs. <strong>work completed this period</strong>, totalled with retainage held back to arrive at the net amount due."
+        q: "継続シート（G703）",
+        a: "<strong>契約内訳額</strong>と<strong>今回期間の完了工事</strong>を項目ごとに並べた明細です。合計から保留金を差し引いて、今回の支払請求額を算出します。"
       },
       {
-        q: "Project Health — Earned Value",
-        a: "Contract value, cost to date and estimate at completion, plus <strong>CPI</strong> (cost) and <strong>SPI</strong> (schedule) performance indices that flag any overrun."
+        q: "プロジェクトの健全性 — アーンド バリュー",
+        a: "契約金額、累計コスト、完成時総コスト見込みに加えて、超過を示す <strong>CPI</strong>（コスト）と <strong>SPI</strong>（スケジュール）の効率指数を表示します。"
       },
       {
-        q: "Open Risk & Variance",
-        a: "Outstanding financial exposure: delay-penalty risk, the value of overdue components, and pending change orders awaiting owner approval."
+        q: "未解決のリスクと差異",
+        a: "未解決の財務上のリスクです。遅延損害金のリスク、期限を超過したコンポーネントの金額、発注者の承認待ちの変更指示を示します。"
       },
       {
-        q: "Download or print",
-        a: "Export the sheet as a <strong>CSV</strong>, or use <strong>Print / Save PDF</strong> to produce a shareable copy."
+        q: "ダウンロードと印刷",
+        a: "シートを <strong>CSV</strong> でエクスポートするか、<strong>印刷 / PDF 保存</strong>で共有用のコピーを作成します。"
       },
       {
-        q: "Good to know",
-        a: "Figures are illustrative demo data that reconcile with the dashboard — this is not a certified pay application."
+        q: "ご注意",
+        a: "数値はダッシュボードと整合するデモ用の例示データです。正式な支払申請書ではありません。"
       }
     ]
   },
@@ -168,123 +169,122 @@ export const HELP_CONTENT = {
   // =========================================================================
   // Linear project — Marina Bay East Elevated Roadway (?project=linear)
   // =========================================================================
-
   "index-linear": {
-    title: "Guide · Planned Sequencing",
+    title: "ガイド · 施工計画シーケンス",
     intro:
-      "A living 3D twin of the Marina Bay East Elevated Roadway that assembles itself over time — exactly the way the construction schedule plans it.",
+      "Marina Bay East Elevated Roadway の 3D デジタルツインが、施工スケジュールの計画どおりに時間とともに組み上がっていきます。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "A 3D digital twin of the <strong>Marina Bay East Elevated Roadway</strong> — a 1.5 km twin-carriageway viaduct in Singapore — playing back the <strong>planned</strong> build. Two work fronts, <strong>West</strong> (Ch 0–760 m) and <strong>East</strong> (Ch 768–1,525 m), advance at once, and every element appears on the date its work is scheduled to start."
+        q: "この画面について",
+        a: "シンガポールにある全長 1.5 km の往復分離型高架橋、<strong>Marina Bay East Elevated Roadway</strong> の 3D デジタルツインで、<strong>計画上</strong>の施工の流れを再生しています。<strong>西工区</strong>（Ch 0–760 m）と<strong>東工区</strong>（Ch 768–1,525 m）の 2 つの工区が同時に進み、各要素は作業開始予定日に表示されます。"
       },
       {
-        q: "Play & scrub the timeline",
-        a: "Use the bar along the bottom.<ul><li><strong>Play</strong> — watch the viaduct rise from piles to road markings; the camera stays where you put it, so pan or zoom to follow either work front.</li><li><strong>Slider</strong> — drag to jump to any date; the date read-out follows you. Dragging pauses playback.</li></ul>"
+        q: "タイムラインの再生と移動",
+        a: "画面下部のバーを使います。<ul><li><strong>再生</strong> — 杭から路面標示まで、高架橋が立ち上がる様子を表示します。カメラは固定されたままなので、パンやズームでどちらの工区も追えます。</li><li><strong>スライダー</strong> — ドラッグすると任意の日付に移動し、日付表示も連動します。ドラッグすると再生は一時停止します。</li></ul>"
       },
       {
-        q: "Construction Dashboard (left)",
-        a: "Live figures for the date on screen: overall <strong>% complete</strong>, current <strong>phase</strong>, active systems, and elapsed vs. remaining days. Each system's bar follows its real schedule — the share of its elements already under way. Click a row to <strong>isolate</strong> that system in 3D — <strong>Reset</strong> brings everything back."
+        q: "施工ダッシュボード（左）",
+        a: "表示中の日付の数値をリアルタイムに表示します。全体の<strong>進捗率</strong>、現在の<strong>工程</strong>、施工中の部位数、経過日数と残り日数です。各部位のバーは実際のスケジュールに基づき、作業が始まった要素の割合を示します。行をクリックすると、その部位を 3D で<strong>分離表示</strong>します。<strong>リセット</strong>で元に戻ります。"
       },
       {
-        q: "Click any element",
-        a: "Click a pile, pier, girder or barrier to see its own record: scheduled dates, construction phase, <strong>chainage</strong> along the alignment and its <strong>work front</strong>."
+        q: "要素をクリック",
+        a: "杭、橋脚、桁、防護柵などをクリックすると、その要素の情報（予定日、施工工程、路線上の<strong>測点</strong>、<strong>工区</strong>）が表示されます。"
       },
       {
-        q: "Layers panel (top-right)",
-        a: "Toggle each system — piles, pier stems, girders, bearings, deck, barriers, surfacing, markings and lighting — on or off. Click <strong>+</strong> to expand the panel."
+        q: "レイヤー パネル（右上）",
+        a: "杭、橋脚柱、桁、支承、床版、防護柵、舗装、路面標示、照明などの部位ごとに、表示のオン／オフを切り替えます。<strong>+</strong> をクリックするとパネルが開きます。"
       },
       {
-        q: "Navigate the model (right)",
-        a: "<ul><li><strong>+ / –</strong> zoom, <strong>⟳</strong> reset the camera to home.</li><li><strong>◫ Slice</strong> — drop a cut-plane to look inside the deck and piers.</li><li><strong>⇕ Explode</strong> — lift the viaduct's systems apart: foundations, piers, bearings, girders, deck and finishes; click again to settle them back.</li><li><strong>Photorealistic 3D</strong> (picture icon) — sign in with an ArcGIS account whose organization enables Google's Photorealistic 3D tiles to swap the dark basemap for the scene's authored one, 3D mask along the alignment included. Click again for the dark basemap.</li></ul>"
+        q: "モデルの操作（右）",
+        a: "<ul><li><strong>+ / –</strong> でズーム、<strong>⟳</strong> でカメラを初期位置に戻します。</li><li><strong>◫ スライス</strong> — 切断面を配置し、床版や橋脚の内部を確認します。</li><li><strong>⇕ 分解</strong> — 基礎、橋脚、支承、桁、床版、仕上げの各部位を離して表示します。もう一度クリックすると元に戻ります。</li><li><strong>フォトリアリスティック 3D</strong>（写真のアイコン） — Google フォトリアリスティック 3D タイルが有効な組織の ArcGIS アカウントでサインインすると、ダーク ベースマップをシーン作成時のベースマップ（路線沿いの 3D マスクを含む）に切り替えます。もう一度クリックするとダーク ベースマップに戻ります。</li></ul>"
       },
       {
-        q: "Ask the timeline (✨)",
-        a: "Type a date or a phrase — “Jun 1 2027”, “60%”, “halfway”, “completion” — and the build jumps straight to that moment."
+        q: "タイムラインに質問（✨）",
+        a: "日付や語句（「2027年6月1日」「60%」「半分」「完成」など）を入力すると、その時点に移動します。"
       },
       {
-        q: "Compare to real progress",
-        a: "Use <strong>View Simulated Construction Progress</strong> in the top bar to see the as-built status and the 5D cost picture."
+        q: "実際の進捗と比較",
+        a: "上部バーの<strong>シミュレーションによる施工状況を見る</strong>から、実績の状況と 5D のコストを確認できます。"
       },
       {
-        q: "Vertical or linear?",
-        a: "The <strong>Vertical | Linear</strong> switch in the top bar flips between this roadway and the <strong>Meridian Tower</strong> building project — you stay on the same view."
+        q: "建築と線状インフラの切り替え",
+        a: "上部バーの <strong>Vertical | Linear</strong> スイッチで、この道路と建築プロジェクトの <strong>Meridian Tower</strong> を切り替えます。表示中のビューはそのまま維持されます。"
       }
     ]
   },
 
   "progress-linear": {
-    title: "Guide · Real Construction Status",
+    title: "ガイド · 実際の施工状況",
     intro:
-      "The as-built view of the roadway: what has actually been built, measured against the plan in time (4D) and cost (5D) — every figure summed live from the elements' own data.",
+      "道路の実績ビューです。実際に施工された内容を、時間（4D）とコスト（5D）の両面で計画と比較します。すべての数値は各要素のデータからリアルタイムに集計しています。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "The same roadway twin, colour-coded by <strong>real construction status</strong> at the 3 Aug 2027 status date. A simulated access delay on the <strong>West</strong> front has pushed its remaining work back three weeks; the East front is on programme."
+        q: "この画面について",
+        a: "同じ道路のデジタルツインを、2027年8月3日時点の<strong>実際の施工状況</strong>で色分けしています。<strong>西工区</strong>では進入路の遅れ（シミュレーション）により残りの作業が 3 週間後ろ倒しになっていますが、東工区は計画どおりです。"
       },
       {
-        q: "Status colours",
-        a: "<ul><li><strong style=\"color:#4ade80\">Green</strong> — Installed.</li><li><strong style=\"color:#3b82f6\">Blue</strong> — due within 10 days.</li><li><strong style=\"color:#e2673a\">Orange</strong> — due in 11–30 days.</li><li><strong style=\"color:#cbd5e1\">Ghosted white</strong> — 31+ days out.</li></ul>Click any element for its status, schedule and chainage."
+        q: "状況の色分け",
+        a: "<ul><li><strong style=\"color:#4ade80\">緑</strong> — 設置済み。</li><li><strong style=\"color:#3b82f6\">青</strong> — 10 日以内に予定。</li><li><strong style=\"color:#e2673a\">オレンジ</strong> — 11～30 日後に予定。</li><li><strong style=\"color:#cbd5e1\">半透明の白</strong> — 31 日以上先。</li></ul>要素をクリックすると、状況、スケジュール、測点が表示されます。"
       },
       {
-        q: "Schedule (4D) tab",
-        a: "The <strong>scheduled target</strong> vs. <strong>effective progress</strong>, how far the job is <strong>behind</strong>, the overdue count and a full <strong>status breakdown</strong> — all read from each element's progress fields. Filter the model by system below."
+        q: "スケジュール（4D）タブ",
+        a: "<strong>計画上の目標</strong>と<strong>実質的な進捗</strong>、<strong>遅れ</strong>の程度、期限超過の件数、<strong>状況の内訳</strong>を表示します。すべて各要素の進捗フィールドから読み取っています。下部で部位ごとにモデルを絞り込めます。"
       },
       {
-        q: "Financials (5D) tab",
-        a: "Budget expended, cost-to-date, estimate at completion and <strong>CPI / SPI</strong> earned-value health, plus the current pay-application draw — summed live from every element's cost fields, in Singapore dollars."
+        q: "財務（5D）タブ",
+        a: "予算消化率、累計コスト、完成時総コスト見込み、<strong>CPI / SPI</strong> によるアーンド バリューの健全性に加えて、今回の出来高請求を表示します。すべて各要素のコスト フィールドからシンガポール ドルでリアルタイムに集計しています。"
       },
       {
-        q: "Risk & Variance cards",
-        a: "Click a card — liquidated damages from the critical-path delay, overdue work, or pending change orders — to open its detailed breakdown."
+        q: "リスクと差異のカード",
+        a: "クリティカル パスの遅れによる遅延損害金、期限超過の作業、承認待ちの変更指示のカードをクリックすると、詳細な内訳が開きます。"
       },
       {
-        q: "Generate AIA Billing Report",
-        a: "Produces a formal <strong>AIA G702 / G703</strong> Application for Payment with one line per system, reconciled to the dashboard."
+        q: "AIA 請求レポートの作成",
+        a: "部位ごとに 1 行ずつ、ダッシュボードと整合する正式な <strong>AIA G702 / G703</strong> 支払申請書を作成します。"
       },
       {
-        q: "Navigate the model",
-        a: "Zoom, reset, <strong>◫ Slice</strong> or <strong>⇕ Explode</strong> the viaduct on the right, and flip on the <strong>Photorealistic 3D</strong> basemap after signing in."
+        q: "モデルの操作",
+        a: "右側で高架橋のズーム、リセット、<strong>◫ スライス</strong>、<strong>⇕ 分解</strong>を操作できます。サインインすると<strong>フォトリアリスティック 3D</strong> ベースマップに切り替えられます。"
       },
       {
-        q: "Vertical or linear?",
-        a: "The <strong>Vertical | Linear</strong> switch in the top bar flips between this roadway and the <strong>Meridian Tower</strong> building project — you stay on the same view."
+        q: "建築と線状インフラの切り替え",
+        a: "上部バーの <strong>Vertical | Linear</strong> スイッチで、この道路と建築プロジェクトの <strong>Meridian Tower</strong> を切り替えます。表示中のビューはそのまま維持されます。"
       }
     ]
   },
 
   "report-linear": {
-    title: "Guide · AIA Application for Payment",
+    title: "ガイド · AIA 支払申請書",
     intro:
-      "A formal AIA-style Application & Certificate for Payment, generated from the roadway's live element data.",
+      "道路の各要素の最新データから作成した、AIA 形式の正式な支払申請書・支払証明書です。",
     sections: [
       {
-        q: "What am I looking at?",
-        a: "A standard <strong>AIA G702 / G703</strong> pay application for the Marina Bay East Elevated Roadway — the document a contractor submits to bill the owner for the work completed in a period."
+        q: "この画面について",
+        a: "Marina Bay East Elevated Roadway の標準的な <strong>AIA G702 / G703</strong> 支払申請書です。請負者が、期間中に完了した工事の代金を発注者に請求するために提出する書類です。"
       },
       {
-        q: "Net Amount Due (top)",
-        a: "The payment requested for this billing period after retainage — summed live from every element's cost fields."
+        q: "今回の支払請求額（上部）",
+        a: "今回の請求期間について、保留金を差し引いた支払請求額です。各要素のコスト フィールドからリアルタイムに集計しています。"
       },
       {
-        q: "Continuation Sheet (G703)",
-        a: "One line per system with its <strong>scheduled value</strong> and the <strong>work completed this period</strong>, plus the net change in stored materials, less retainage, to arrive at the net amount due."
+        q: "継続シート（G703）",
+        a: "部位ごとに 1 行ずつ、<strong>契約内訳額</strong>と<strong>今回期間の完了工事</strong>、保管資材の純増減を示し、保留金を差し引いて今回の支払請求額を算出します。"
       },
       {
-        q: "Project Health — Earned Value",
-        a: "Contract value, cost to date and estimate at completion, plus <strong>CPI</strong> (cost) and <strong>SPI</strong> (schedule) performance indices that flag any overrun."
+        q: "プロジェクトの健全性 — アーンド バリュー",
+        a: "契約金額、累計コスト、完成時総コスト見込みに加えて、超過を示す <strong>CPI</strong>（コスト）と <strong>SPI</strong>（スケジュール）の効率指数を表示します。"
       },
       {
-        q: "Open Risk & Variance",
-        a: "Liquidated damages from the critical-path delay, the value of overdue work, and change orders awaiting owner approval."
+        q: "未解決のリスクと差異",
+        a: "クリティカル パスの遅れによる遅延損害金、期限超過の作業の金額、発注者の承認待ちの変更指示を示します。"
       },
       {
-        q: "Download or print",
-        a: "Export the sheet as a <strong>CSV</strong>, or use <strong>Print / Save PDF</strong> to produce a shareable copy."
+        q: "ダウンロードと印刷",
+        a: "シートを <strong>CSV</strong> でエクスポートするか、<strong>印刷 / PDF 保存</strong>で共有用のコピーを作成します。"
       },
       {
-        q: "Good to know",
-        a: "Figures are the model's illustrative SGD work-package allowance — not measured quantities, market rates or a certified pay application."
+        q: "ご注意",
+        a: "数値はモデルに設定した SGD 建ての工種別予算枠（例示）です。実測数量や市場単価ではなく、正式な支払申請書でもありません。"
       }
     ]
   }

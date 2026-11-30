@@ -40,7 +40,7 @@ export function createProgressLayers(scene, data, onScope) {
 
   // Alphabetical by clean building-type name for a predictable filter list.
   const ordered = [...data.layers].sort((a, b) =>
-    cleanName(a.title).localeCompare(cleanName(b.title))
+    cleanName(a.title).localeCompare(cleanName(b.title), "ja")
   );
 
   const rows = ordered.map((entry) => {
@@ -51,7 +51,7 @@ export function createProgressLayers(scene, data, onScope) {
     const li = document.createElement("li");
     li.tabIndex = 0;
     li.setAttribute("role", "button");
-    li.title = `Isolate ${name}`;
+    li.title = `${name} を分離表示`;
 
     const swatch = document.createElement("span");
     swatch.className = "swatch";
@@ -65,10 +65,10 @@ export function createProgressLayers(scene, data, onScope) {
     const state = document.createElement("span");
     state.className = "layer-state";
     if (summary.behind > 0) {
-      state.textContent = `${fmt(summary.behind)} late`;
+      state.textContent = `${fmt(summary.behind)} 件遅延`;
       state.style.color = "var(--danger)";
     } else {
-      state.textContent = "on track";
+      state.textContent = "計画どおり";
     }
 
     li.append(swatch, label, state);
